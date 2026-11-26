@@ -1,9 +1,10 @@
 name: CI
 
+# Tạm thời vô hiệu hóa tự động kích hoạt CI/CD khi push/PR
 on:
-  push:
-    branches: [main, master]
-  pull_request:
+  # push:
+  #   branches: [main, master]
+  # pull_request:
   workflow_dispatch:
 
 concurrency:

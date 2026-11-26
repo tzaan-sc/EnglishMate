@@ -243,7 +243,7 @@ class LogAnalysisService:
     def cleanup_expired_log_archives(cls, retention_days: Optional[int] = None) -> Dict[str, Any]:
         """Delete rotated log archives older than retention days."""
         days = retention_days if (retention_days is not None and retention_days >= 0) else get_log_retention_days()
-        cutoff_date = datetime.now() - timedelta(days=days)
+        cutoff_date = (datetime.now() + timedelta(seconds=2)) if days == 0 else (datetime.now() - timedelta(days=days))
         log_dir = cls.get_log_directory()
 
         deleted_files = []
