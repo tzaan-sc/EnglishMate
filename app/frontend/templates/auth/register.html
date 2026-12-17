@@ -1,31 +1,34 @@
-{% extends "base.html" %}{% from "macros.html" import field %}
+{% extends "base.html" %}{% from "macros.html" import field %}{% from "partials/_nyan_cats.html" import cat_logo, cat_offer %}
 {% block title %}Đăng ký · EnglishMate{% endblock %}
 {% block content %}
 <section class="auth-shell">
     <div class="auth-card">
-        <div class="auth-copy auth-copy-green">
+        <div class="auth-copy auth-copy-green position-relative overflow-hidden">
             <div class="auth-brand-logo">
                 <a class="d-flex align-items-center gap-2 text-decoration-none" href="{{ url_for('main.index') }}">
-                    <span class="brand-mark-light">E</span><span class="brand-name-light">English<span class="brand-accent-light">Mate</span></span>
+                    <span class="nyan-brand-cat-badge">{{ cat_logo(30) }}</span><span class="brand-name-light fw-900">English<span class="brand-accent-light" style="color: var(--nyan-gold);">Mate</span></span>
                 </a>
             </div>
-            <div class="auth-copy-body">
-                
+            <div class="auth-copy-body position-relative" style="z-index: 2;">
+                <span class="badge rounded-pill px-3 py-1 mb-3 fw-800" style="background: rgba(255,246,221,0.16); color: var(--nyan-gold); width: fit-content;">✨ Miễn phí 100%</span>
                 <h1>Hình thành thói quen mỗi ngày.</h1>
                 <p>EnglishMate sẽ giúp bạn chia mục tiêu lớn thành từng bước nhỏ, dễ thực hiện.</p>
                 <ul>
-                    <li>✓  Học theo cấp độ</li>
-                    <li>✓  Theo dõi tiến bộ tự động</li>
-                    <li>✓  Miễn phí</li>
+                    <li>✓  Học theo cấp độ CEFR</li>
+                    <li>✓  Theo dõi tiến bộ &amp; chuỗi streak tự động</li>
+                    <li>✓  Flashcard SRS &amp; Minigame miễn phí</li>
                 </ul>
             </div>
-            <div class="auth-copy-footer">
-                <span>© EnglishMate </span>
+            <div class="position-absolute" style="right: 14px; bottom: -8px; width: 135px; opacity: 0.95; pointer-events: none;">
+                {{ cat_offer('grad') }}
+            </div>
+            <div class="auth-copy-footer position-relative" style="z-index: 2;">
+                <span>© 2026 EnglishMate :3</span>
             </div>
         </div>
         <div class="auth-form">
-            <h2>Đăng ký</h2>
-            <p class="text-secondary">Bắt đầu hành trình học tập của bạn.</p>
+            <h2 class="fw-900">Đăng ký.</h2>
+            <p class="text-secondary">Bắt đầu hành trình học tập cùng mèo Mate nhé!</p>
             <form method="post">
                 {{ form.hidden_tag() }}
                 {{ field(form.username) }}

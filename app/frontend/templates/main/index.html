@@ -1,126 +1,290 @@
 {% extends "base.html" %}
-{% block title %}EnglishMate · Học tiếng Anh theo nhịp của bạn{% endblock %}
+{% from "partials/_nyan_cats.html" import cat_hoodie_hero, cat_offer, cat_mini_head, sprout_icon, paw_icon %}
+{% block title %}EnglishMate · Học tiếng Anh dễ thương mỗi ngày{% endblock %}
 {% block body_class %}landing-page{% endblock %}
+
 {% block content %}
-<section class="hero overflow-hidden">
-  <div class="container position-relative">
-    <div class="hero-blob blob-one"></div>
-    <div class="hero-blob blob-two"></div>
-    <div class="row align-items-center g-5 py-5">
-      <div class="col-lg-6 py-lg-5">
-        <span class="eyebrow">✦ Mỗi ngày 15 phút, tiến bộ thật</span>
-        <h1 class="display-3 fw-800 mt-3">Tiếng Anh dễ vào guồng hơn khi có <span>đúng người bạn.</span></h1>
-        <p class="lead text-secondary my-4">Bài học vừa sức, flashcard thông minh và quiz ngắn gọn giúp bạn biến việc
-          học thành một thói quen đáng mong chờ.</p>
-        <div class="d-flex flex-wrap gap-3">
-          <a class="btn btn-primary btn-lg"
-            href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('auth.register') }}">Bắt
-            đầu học <span>→</span></a>
-          <a class="btn btn-light btn-lg border" href="{{ url_for('auth.login') }}">Đăng nhập</a>
+<style>
+  body.landing-page #nyanSkyToggle { display: inline-flex !important; }
+</style>
+
+<!-- Trailing Golden Cat Paw Prints on Right Edge (Scroll Reveal!) -->
+<div class="nyan-paw-trail" aria-hidden="true">
+  <span class="nyan-paw-step">{{ paw_icon(24, '#efa53a') }}</span>
+  <span class="nyan-paw-step">{{ paw_icon(22, '#efa53a') }}</span>
+  <span class="nyan-paw-step">{{ paw_icon(20, '#efa53a') }}</span>
+  <span class="nyan-paw-step">{{ paw_icon(18, '#efa53a') }}</span>
+  <span class="nyan-paw-step">{{ paw_icon(16, '#efa53a') }}</span>
+</div>
+
+<!-- 1. FULL-BLEED DYNAMIC NIGHT / DAY SKY HERO + PETTABLE GIANT HOODIE CAT -->
+<section class="nyan-landing-hero">
+  <!-- Glowing Moon / Sun -->
+  <div class="nyan-sky-moon" aria-hidden="true"></div>
+
+  <!-- Twinkling Stars -->
+  <span class="nyan-sky-star" style="top: 18%; left: 12%; animation-delay: 0s;"></span>
+  <span class="nyan-sky-star" style="top: 26%; left: 28%; animation-delay: 0.9s; width: 4px; height: 4px;"></span>
+  <span class="nyan-sky-star" style="top: 14%; left: 46%; animation-delay: 1.7s;"></span>
+  <span class="nyan-sky-star" style="top: 32%; left: 56%; animation-delay: 0.5s; width: 6px; height: 6px;"></span>
+  <span class="nyan-sky-star" style="top: 22%; right: 16%; animation-delay: 1.3s;"></span>
+  <span class="nyan-sky-star" style="top: 52%; left: 8%; animation-delay: 2.1s;"></span>
+  <span class="nyan-sky-star" style="top: 64%; left: 36%; animation-delay: 1.1s;"></span>
+
+  <!-- Drifting Soft Clouds -->
+  <svg class="nyan-sky-cloud" style="top: 16%; left: 6%; width: 92px; animation-duration: 14s;" viewBox="0 0 110 54" fill="none" aria-hidden="true">
+    <path d="M22 46H88C98 46 105 39 105 30C105 22 99 15 90 15C87 6 78 0 67 0C55 0 45 7 42 18C30 18 20 26 20 36C20 42 21 46 22 46Z" fill="#a8b4dc"/>
+  </svg>
+  <svg class="nyan-sky-cloud" style="top: 22%; left: 38%; width: 120px; animation-duration: 18s; animation-delay: -5s;" viewBox="0 0 110 54" fill="none" aria-hidden="true">
+    <path d="M22 46H88C98 46 105 39 105 30C105 22 99 15 90 15C87 6 78 0 67 0C55 0 45 7 42 18C30 18 20 26 20 36C20 42 21 46 22 46Z" fill="#a8b4dc"/>
+  </svg>
+  <svg class="nyan-sky-cloud" style="top: 12%; right: 20%; width: 96px; animation-duration: 15s; animation-delay: -3s;" viewBox="0 0 110 54" fill="none" aria-hidden="true">
+    <path d="M22 46H88C98 46 105 39 105 30C105 22 99 15 90 15C87 6 78 0 67 0C55 0 45 7 42 18C30 18 20 26 20 36C20 42 21 46 22 46Z" fill="#a8b4dc"/>
+  </svg>
+  <svg class="nyan-sky-cloud" style="top: 62%; left: 10%; width: 104px; animation-duration: 16s; animation-delay: -8s;" viewBox="0 0 110 54" fill="none" aria-hidden="true">
+    <path d="M22 46H88C98 46 105 39 105 30C105 22 99 15 90 15C87 6 78 0 67 0C55 0 45 7 42 18C30 18 20 26 20 36C20 42 21 46 22 46Z" fill="#a8b4dc"/>
+  </svg>
+
+  <!-- Falling Snowflakes / Petals Container -->
+  <div id="nyanSnowLayer" class="nyan-snow-layer" aria-hidden="true"></div>
+
+  <div class="container position-relative" style="z-index: 8;">
+    <div class="row align-items-center">
+      <div class="col-lg-7 py-4">
+        <span class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3 small fw-800" style="background: rgba(255, 250, 240, 0.16); border: 1px solid rgba(255, 250, 240, 0.28); backdrop-filter: blur(8px);">
+          <span>✨ Mỗi ngày 15 phút, tiến bộ thật</span>
+        </span>
+        <h1 class="display-3 fw-900 mb-3" style="line-height: 1.08; color: #ffffff;">
+          Cùng EnglishMate<br>Học tiếng Anh tốt hơn.
+        </h1>
+        <p class="nyan-hero-sub fs-5 mb-4" style="max-width: 520px; color: rgba(255, 250, 240, 0.88); font-weight: 700;">
+          Bài học vừa sức, flashcard SRS thông minh, minigame phản xạ và luyện thi TOEIC/IELTS giúp việc học trở nên thật ấm áp &amp; đáng mong chờ.
+        </p>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-nyan-ink btn-lg rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2"
+             href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('auth.register') }}">
+            <span>Xem bên trong có gì</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </a>
+          {% if not current_user.is_authenticated %}
+          <a class="btn btn-primary btn-lg rounded-pill px-4 py-2.5" href="{{ url_for('auth.login') }}">
+            Đăng nhập
+          </a>
+          {% endif %}
         </div>
-        <div class="hero-proof mt-4"><span class="avatar-stack"><i>A</i><i>M</i><i>L</i></span><span><b>60+ từ
-              vựng</b><br><small>Dữ liệu mẫu sẵn sàng để luyện tập</small></span></div>
-      </div>
-      <div class="col-lg-6">
-        <div class="hero-visual">
-          <div class="daily-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <div><small>BÀI HỌC HÔM NAY</small>
-                <h3>Talking about routines</h3>
-              </div><span class="level-chip">A1</span>
-            </div>
-            <div class="progress mt-4">
-              <div class="progress-bar" style="width: 68%"></div>
-            </div>
-            <div class="d-flex justify-content-between mt-2"><small>Tiến độ</small><strong>68%</strong></div>
-          </div>
-          <div class="word-float"><span class="sound-dot">♪</span>
-            <div><b>confident</b><small>/ˈkɒn.fɪ.dənt/</small></div><span>tự tin</span>
-          </div>
-          <div class="streak-float"><span class="d-inline-flex align-items-center justify-content-center text-danger"><i class="ph-fill ph-flame fs-4"></i></span>
-            <div><b>7 ngày</b><small>Chuỗi học liên tục</small></div>
-          </div>
-          <div class="hero-orbit"><span>Hello!</span></div>
+        <div class="mt-4 d-inline-flex align-items-center gap-2 small" style="opacity: 0.85;">
+          <span class="badge rounded-pill px-2.5 py-1" style="background: rgba(244, 202, 92, 0.22); color: var(--nyan-gold); border: 1px solid rgba(244, 202, 92, 0.4);">
+            🐾 Mẹo dễ thương
+          </span>
+          <span>Bấm chọc hoặc xoa đầu bé mèo góc phải thử nha!</span>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Giant Pettable Hoodie Cat Mascot -->
+  <button type="button" id="nyanHeroCatBtn" class="nyan-hero-cat-btn" aria-label="Chọc hoặc xoa đầu bé mèo EnglishMate" title="Bấm để xoa đầu bé mèo!">
+    <span id="nyanPetBubble" class="nyan-pet-bubble">Meow~ Học 15 phút mỗi ngày nha! 🐾</span>
+    {{ cat_hoodie_hero() }}
+  </button>
+
+  <!-- Smooth Curved Snow/Paper Hill Wave -->
+  <svg class="nyan-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,46 C260,8 520,76 860,42 C1120,16 1300,48 1440,30 L1440,80 L0,80 Z" fill="var(--nyan-paper)"/>
+  </svg>
 </section>
-<section class="feature-section py-5">
-  <div class="container py-5">
-    <div class="section-heading text-center mx-auto" style="max-width: 600px;">
-      <span class="eyebrow">MỘT NƠI, ĐỦ MỌI KỸ NĂNG</span>
-      <h2 class="display-5 fw-800 mt-2 mb-3">Học đúng cách. Nhớ lâu hơn.</h2>
-      <p class="text-secondary">Những công cụ thiết yếu được sắp xếp trong một hành trình rõ ràng và sinh động.</p>
+
+<!-- 2. SPROUT-FLANKED OFFERS SECTION ("🌱 EnglishMate có gì. 🌱") -->
+<section id="offers" class="py-5" style="padding-top: 76px !important; padding-bottom: 68px !important;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="nyan-sprout-heading justify-content-center mb-2">
+        {{ sprout_icon(30) }}
+        <span>EnglishMate có gì.</span>
+        {{ sprout_icon(30) }}
+      </h2>
+      <p class="text-secondary fs-6 mb-0">Chọn lộ trình bạn cần — bấm vào là vào học luôn.</p>
     </div>
-    <div class="row g-3 g-lg-4 mt-4 row-cols-1 row-cols-md-3 row-cols-lg-5 justify-content-center">
-      {% set features = [
-        (
-          '01',
-          'bg-success-subtle text-success',
-          '<i class="ph-bold ph-book-open fs-4"></i>',
-          'Từ vựng',
-          'Học từ mới theo chủ đề và cấp độ.'
-        ),
-        (
-          '02',
-          'bg-purple-subtle text-purple',
-          '<i class="ph-bold ph-graduation-cap fs-4"></i>',
-          'Bài học',
-          'Ngữ pháp và giao tiếp qua ví dụ thực tế.'
-        ),
-        (
-          '03',
-          'bg-warning-subtle text-warning',
-          '<i class="ph-bold ph-cards fs-4"></i>',
-          'Flashcard',
-          'Lật thẻ thông minh, ghi nhớ từ vựng lâu hơn.'
-        ),
-        (
-          '04',
-          'bg-info-subtle text-info',
-          '<i class="ph-bold ph-check-square-offset fs-4"></i>',
-          'Quiz nhanh',
-          'Trắc nghiệm ngắn, chấm điểm và giải thích ngay.'
-        ),
-        (
-          '05',
-          'bg-danger-subtle text-danger',
-          '<i class="ph-bold ph-chart-line-up fs-4"></i>',
-          'Tiến độ',
-          'Theo dõi điểm số và hành trình học mỗi ngày.'
-        )
+
+    <div class="row g-3 g-lg-4">
+      <div class="col-6 col-lg-3">
+        <a href="{{ url_for('learning.vocabulary') if current_user.is_authenticated else url_for('auth.register') }}"
+           class="nyan-offer-card tint-card tint-amber">
+          <div>
+            <h3 class="h5 fw-900 mb-1">Từ vựng &amp; Ngữ pháp</h3>
+            <p class="small text-secondary mb-0" style="max-width: 72%;">SRS ôn đúng lúc sắp quên &amp; cẩm nang chuẩn CEFR</p>
+          </div>
+          <div class="nyan-offer-cat">{{ cat_offer('sprout') }}</div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a href="{{ url_for('learning.lessons') if current_user.is_authenticated else url_for('auth.register') }}"
+           class="nyan-offer-card tint-card tint-green">
+          <div>
+            <h3 class="h5 fw-900 mb-1">4 kỹ năng</h3>
+            <p class="small text-secondary mb-0" style="max-width: 72%;">Nghe, Nói, Đọc, Viết có audio &amp; chấm điểm AI</p>
+          </div>
+          <div class="nyan-offer-cat">{{ cat_offer('paw') }}</div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a href="{{ url_for('exams.exam_list') if current_user.is_authenticated else url_for('auth.register') }}"
+           class="nyan-offer-card tint-card tint-sky">
+          <div>
+            <h3 class="h5 fw-900 mb-1">TOEIC &amp; IELTS</h3>
+            <p class="small text-secondary mb-0" style="max-width: 72%;">Kho đề thi thử thực chiến, phân tích điểm yếu</p>
+          </div>
+          <div class="nyan-offer-cat">{{ cat_offer('pencil') }}</div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a href="{{ url_for('learning.game_lobby') if current_user.is_authenticated else url_for('auth.register') }}"
+           class="nyan-offer-card tint-card tint-pink">
+          <div>
+            <h3 class="h5 fw-900 mb-1">Minigame &amp; Quiz</h3>
+            <p class="small text-secondary mb-0" style="max-width: 72%;">Ghép từ, Quiz tốc độ &amp; giữ chuỗi streak mỗi ngày</p>
+          </div>
+          <div class="nyan-offer-cat">{{ cat_offer('grad') }}</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COZY FAQ ACCORDION SECTION ("🌱 Câu hỏi thường gặp. 🌱") -->
+<section class="py-5">
+  <div class="container" style="max-width: 760px;">
+    <div class="text-center mb-4">
+      <h2 class="nyan-sprout-heading justify-content-center mb-2">
+        {{ sprout_icon(28) }}
+        <span>Câu hỏi thường gặp.</span>
+        {{ sprout_icon(28) }}
+      </h2>
+    </div>
+
+    <div id="nyanLandingFaq">
+      {% set faqs = [
+        ('EnglishMate là gì?', 'EnglishMate là nền tảng học tiếng Anh mỗi ngày theo nhịp nhẹ nhàng — tích hợp Từ vựng SRS, Flashcard, 4 kỹ năng Nghe-Nói-Đọc-Viết, Ngữ pháp, Minigame và Luyện đề TOEIC/IELTS hoàn toàn miễn phí.'),
+        ('Học từ vựng & làm đề trên EnglishMate có miễn phí không?', 'Hoàn toàn miễn phí! Bạn chỉ cần tạo tài khoản trong 30 giây là có thể mở kho bài học, tạo bộ flashcard riêng, chơi game phản xạ và lưu chuỗi streak mỗi ngày.'),
+        ('Hệ thống ôn tập SRS giúp nhớ từ lâu hơn thế nào?', 'Thuật toán lặp lại ngắt quãng (SRS) sẽ tự động nhắc bạn ôn đúng những từ sắp quên, kèm phát âm chuẩn US/UK và bài tập ngắn để bạn nhớ tự nhiên mà không cần học vẹt.'),
+        ('Mỗi ngày mình cần học bao nhiêu phút là đủ?', 'Chỉ cần 10–15 phút mỗi ngày để giữ chuỗi ngày học và lấp đầy chiếc cốc mục tiêu. Đều đặn mỗi ngày luôn hiệu quả hơn học dồn!')
       ] %}
-      {% for num, theme, svg, title, text in features %}
-      <div class="col">
-        <article class="feature-card h-100 p-4 border rounded-4 bg-white shadow-xs position-relative transition-hover d-flex flex-column justify-content-between">
-          <div>
-            <div class="d-flex align-items-center justify-content-between mb-4">
-              <div class="rounded-3 d-flex align-items-center justify-content-center {{ theme }}" style="width: 44px; height: 44px;">
-                {{ svg|safe }}
-              </div>
-              <span class="text-muted small fw-bold font-monospace" style="opacity: 0.5;">{{ num }}</span>
-            </div>
-            <h4 class="fw-800 text-dark mb-2" style="font-size: 1.15rem;">{{ title }}</h4>
-            <p class="text-secondary small mb-3" style="min-height: 48px; font-size: 0.82rem; line-height: 1.5;">{{ text }}</p>
-          </div>
-          <div>
-            <a href="{{ url_for('auth.register') }}" class="stretched-link text-decoration-none fw-bold small d-inline-flex align-items-center gap-1 text-primary">
-              Khám phá <span>→</span>
-            </a>
-          </div>
-        </article>
+      {% for q, a in faqs %}
+      <div class="nyan-faq-item">
+        <button class="nyan-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+          <span>{{ q }}</span>
+          <span class="nyan-faq-plus"><i class="ph-bold ph-plus"></i></span>
+        </button>
+        <div id="faqCollapse{{ loop.index }}" class="collapse {% if loop.first %}show{% endif %}" data-bs-parent="#nyanLandingFaq">
+          <div class="px-4 pb-3 pt-0 small text-secondary" style="line-height: 1.65;">{{ a }}</div>
+        </div>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
-<section class="container pb-5">
-  <div class="cta-panel">
-    <div><span class="eyebrow light">SẴN SÀNG CHƯA?</span>
-      <h2>Biến “một ngày nào đó” thành hôm nay.</h2>
-      <p>Tạo tài khoản miễn phí và bắt đầu bài học đầu tiên.</p>
-    </div><a class="btn btn-light btn-lg" href="{{ url_for('auth.register') }}">Đăng ký miễn phí →</a>
+
+<!-- 4. WARM CREAM COMMUNITY & 3 CHATTING CATS SECTION -->
+<section class="py-5 mt-3" style="background: var(--nyan-paper-grid);">
+  <div class="container py-3" style="max-width: 980px;">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+        <h2 class="fw-900 mb-2" style="font-size: 2.1rem;">
+          Học cùng <span style="color: var(--nyan-fire); font-style: italic;">EnglishMate.</span>
+        </h2>
+        <p class="text-secondary mb-3">
+          Lộ trình rõ ràng, nhắc nhở thông minh và cộng đồng học viên cùng giữ chuỗi streak mỗi ngày.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('main.how_to_learn') }}" class="btn btn-nyan-white btn-sm rounded-pill px-3 py-1.5">
+            <i class="ph-bold ph-compass me-1" style="color: var(--nyan-ocean);"></i> Cách học hiệu quả
+          </a>
+          <a href="{{ url_for('main.faq') }}" class="btn btn-nyan-white btn-sm rounded-pill px-3 py-1.5">
+            <i class="ph-bold ph-chats-circle me-1" style="color: var(--nyan-fire);"></i> Trung tâm FAQ
+          </a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-nyan-white btn-sm rounded-pill px-3 py-1.5">
+            <i class="ph-bold ph-sparkle me-1" style="color: var(--illo-green);"></i> Tham gia miễn phí
+          </a>
+        </div>
+      </div>
+      <div class="col-md-6 text-center">
+        <div class="position-relative d-inline-block" style="max-width: 360px;">
+          <div class="d-flex justify-content-between gap-2 mb-2">
+            <span class="px-3 py-1.5 rounded-pill shadow-sm small fw-800" style="background: #ffffff; color: #3a3450;">Ai ôn từ vựng chung hong?</span>
+            <span class="px-3 py-1.5 rounded-pill shadow-sm small fw-800" style="background: #f7cb57; color: #3a3450;">Mình share đề mới nè!</span>
+          </div>
+          <div class="d-flex align-items-end justify-content-center gap-1 pt-2">
+            <div style="width: 105px;">{{ cat_offer('sprout') }}</div>
+            <div style="width: 118px; transform: translateY(-6px);">{{ cat_offer('grad') }}</div>
+            <div style="width: 102px;">{{ cat_offer('paw') }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<!-- 5. STARRY NIGHT CTA + GIANT SPARKLE WORDMARK FOOTER -->
+<footer class="nyan-night-footer pt-5 pb-4">
+  <div class="container text-center py-4 position-relative" style="z-index: 2;">
+    <div class="mb-3 d-inline-block">{{ cat_mini_head(46, '#9e9e9e') }}</div>
+    <h2 class="fw-900 text-white mb-2" style="font-size: clamp(1.75rem, 3.5vw, 2.5rem);">
+      Sẵn sàng để EnglishMate dựng buổi<br class="d-none d-md-inline"> học đầu tiên?
+    </h2>
+    <p class="mb-4" style="color: rgba(255, 250, 240, 0.78);">
+      Đăng ký miễn phí, chọn mục tiêu, vào học ngay chỉ sau 30 giây.
+    </p>
+    <a href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('auth.register') }}"
+       class="btn btn-nyan-white btn-lg rounded-pill px-4 py-2.5 fw-900">
+      Vào học ngay →
+    </a>
+  </div>
+
+  <div class="container pt-4 pb-3 border-top" style="border-color: rgba(255, 250, 240, 0.14) !important;">
+    <div class="row g-4 align-items-start mb-4">
+      <div class="col-md-5">
+        <div class="fw-900 fs-4 text-white mb-1">Học đều mỗi ngày,<br>tiếng Anh không phụ bạn.</div>
+        <span class="small" style="color: rgba(255, 250, 240, 0.65);">Built for cozy short daily study sessions :3</span>
+      </div>
+      <div class="col-4 col-md-2">
+        <h6 class="text-white-50 small text-uppercase mb-2">Học tập</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-1.5 mb-0">
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('learning.vocabulary') if current_user.is_authenticated else url_for('auth.register') }}">Từ vựng</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('learning.grammar_overview') if current_user.is_authenticated else url_for('auth.register') }}">Ngữ pháp</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('learning.lessons') if current_user.is_authenticated else url_for('auth.register') }}">4 kỹ năng</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('exams.exam_list') if current_user.is_authenticated else url_for('auth.register') }}">Luyện đề</a></li>
+        </ul>
+      </div>
+      <div class="col-4 col-md-2">
+        <h6 class="text-white-50 small text-uppercase mb-2">Khám phá</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-1.5 mb-0">
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('main.how_to_learn') }}">Cách học</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('main.faq') }}">FAQ</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('auth.login') }}">Đăng nhập</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('auth.register') }}">Đăng ký</a></li>
+        </ul>
+      </div>
+      <div class="col-4 col-md-3">
+        <h6 class="text-white-50 small text-uppercase mb-2">Luyện tập</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-1.5 mb-0">
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('learning.game_lobby') if current_user.is_authenticated else url_for('auth.register') }}">Minigame phản xạ</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('learning.quiz_dashboard') if current_user.is_authenticated else url_for('auth.register') }}">Quiz nhanh</a></li>
+          <li><a class="text-white-50 text-decoration-none" href="{{ url_for('learning.gamification_hub') if current_user.is_authenticated else url_for('auth.register') }}">Bảng xếp hạng</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Giant Sparkle Wordmark (Golden 4-Point Star on the 'i'!) -->
+    <div class="nyan-giant-wordmark my-3">
+      Engl<span class="nyan-sparkle-i">ı<span class="nyan-sparkle-star" style="font-size: 0.36em;">✦</span></span>sh<span class="accent-mate">Mate</span>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small" style="color: rgba(255, 250, 240, 0.6);">
+      <span>© 2026 EnglishMate · Built for short daily study sessions :3</span>
+      <span>Học một chút. Tiến bộ mỗi ngày.</span>
+    </div>
+  </div>
+</footer>
 {% endblock %}
+
+{% block public_footer %}{% endblock %}

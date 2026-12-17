@@ -1,0 +1,2173 @@
+/* ==========================================================================
+   ENGLISHMATE × NYAN-INSPIRED COZY STORYBOOK CAT DESIGN SYSTEM
+   Warm Cream Paper · Matcha Olive Anchor · Nunito Chunky Rounded Typography
+   Tactile 3D Stamp Shadows · Dynamic Pastel Tint Cards · Playful Animations
+   ========================================================================== */
+
+:root {
+  /* Core Cozy Warm Palette (Matcha Olive & Honey Butter - Default) */
+  --nyan-paper: #fffaf0;
+  --nyan-paper-grid: #f6f0df;
+  --nyan-paper-deep: #ebe1c5;
+  --nyan-sheet: #ffffff;
+  --nyan-surface-card: #fffefa;
+  --nyan-surface-raised: #ffffff;
+  --nyan-surface-muted: #f6f0df;
+
+  --nyan-ink: #2b3318;
+  --nyan-ink-deep: #1f280f;
+  --nyan-ink-soft: #919775;
+  --nyan-text-subtle: #6e7457;
+  --nyan-ink-line: #e3dcc7;
+
+  /* Rich Contrasting Sidebar */
+  --nyan-sidebar: #4a5a27;
+  --nyan-sidebar-deep: #354217;
+  --nyan-sidebar-soft: #65733d;
+  --nyan-sidebar-text: #fff6dd;
+  --nyan-sidebar-muted: #b8be98;
+  --nyan-sidebar-active-bg: #f4ca5c;
+  --nyan-sidebar-active-ink: #2b3318;
+
+  /* Brand & Semantic Accents */
+  --nyan-fire: #efa53a;
+  --nyan-fire-deep: #d58b22;
+  --nyan-on-fire: #2b3318;
+  --nyan-gold: #f4ca5c;
+  --nyan-amber: #f6c453;
+  --nyan-mint: #557c35;
+  --nyan-ocean: #2f9d91;
+  --nyan-danger: #e63946;
+  --nyan-danger-deep: #b32a35;
+  --nyan-correct: #16a34a;
+  --nyan-premium: #e9a52a;
+  --nyan-badge: #e5484d;
+
+  /* Storybook Illustration & Bento Colors (Vibrant in Light & Dark!) */
+  --illo-red: #e0533d;
+  --illo-orange: #f09a3e;
+  --illo-yellow: #f7cb57;
+  --illo-green: #3f9e6e;
+  --illo-teal: #2c9c9a;
+  --illo-blue: #3d7cc9;
+  --illo-sky: #a8d8ef;
+  --illo-purple: #7a62c4;
+  --illo-pink: #f09ab0;
+  --illo-brown: #a56b3f;
+  --illo-ink: #3a3450;
+  --illo-paper: #fff9ee;
+  --illo-ash: #c9c6d4;
+
+  --bento-yellow: #f7cb57;
+  --bento-blue: #3c71b6;
+  --bento-green: #3e8567;
+  --bento-caramel: #ae8c4f;
+
+  /* Mascot Tokens */
+  --cat-body: #8e8e8e;
+  --cat-blush: #f09ab0;
+  --cat-ink: #ffffff;
+  --cat-hood: #fd8f45;
+  --cat-hood-deep: #f4773d;
+  --cat-hood-line: #7d331c;
+  --cat-hood-fur: #fbe9db;
+
+  /* Dynamic Nav Pastel Tint Seeds */
+  --tint-amber: #f6c453;
+  --tint-pink: #f09ab0;
+  --tint-sky: #3aa6b8;
+  --tint-green: #4fb073;
+  --tint-coral: #e6646e;
+  --tint-purple: #8c7be0;
+
+  /* Radii Scale */
+  --radius-sm: 8px;
+  --radius-control: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-card: 20px;
+  --radius-bento: 28px;
+  --radius-pill: 9999px;
+
+  /* Warm Olive-Tinted Shadows & 3D Tactile Stamp Edges */
+  --shadow-card: 0 18px 38px -30px rgba(31, 40, 15, 0.42), 0 1px 0 rgba(31, 40, 15, 0.06);
+  --shadow-card-sm: 0 4px 10px -6px rgba(31, 40, 15, 0.18), 0 1px 0 rgba(31, 40, 15, 0.05);
+  --shadow-hover: 0 16px 28px -20px rgba(31, 40, 15, 0.35), 0 2px 0 rgba(239, 165, 58, 0.28);
+  --shadow-stamp: 0 3px 0 rgba(31, 40, 15, 0.22), 0 12px 24px -18px rgba(31, 40, 15, 0.45);
+  --shadow-stamp-fire: 0 3px 0 var(--nyan-fire-deep), 0 14px 24px -18px rgba(239, 165, 58, 0.72);
+  --shadow-stamp-ink: 0 3px 0 #161c0a, 0 12px 24px -18px rgba(31, 40, 15, 0.5);
+  --shadow-stamp-white: 0 3px 0 var(--nyan-ink-line), 0 8px 16px -14px rgba(31, 40, 15, 0.25);
+  --shadow-sticker: 6px 6px 0 rgba(31, 40, 15, 0.12);
+  --drop-float: drop-shadow(0 10px 18px rgba(31, 40, 15, 0.16)) drop-shadow(0 1px 1px rgba(31, 40, 15, 0.10));
+
+  /* Easing Curves */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  /* Sync EnglishMate Legacy Tokens to Cozy Warm System */
+  --bg-canvas: var(--nyan-paper);
+  --bg-surface: var(--nyan-surface-card);
+  --bg-surface-subtle: var(--nyan-paper-grid);
+  --bg-surface-elevated: var(--nyan-surface-raised);
+  --paper: var(--nyan-surface-card);
+  --cream: var(--nyan-paper);
+  --ink: var(--nyan-ink);
+  --navy: var(--nyan-ink-deep);
+  --text-primary: var(--nyan-ink);
+  --text-secondary: var(--nyan-text-subtle);
+  --text-muted: var(--nyan-ink-soft);
+  --muted: var(--nyan-ink-soft);
+  --line: var(--nyan-ink-line);
+  --border-light: var(--nyan-ink-line);
+
+  --primary: var(--nyan-fire);
+  --primary-hover: var(--nyan-fire-deep);
+  --primary-light: var(--nyan-gold);
+  --primary-subtle: #fef5e0;
+  --primary-border: #f3d68f;
+  --green: var(--nyan-mint);
+  --green-2: #689444;
+  --mint: #edf5e4;
+  --lime: #d8ecc4;
+  --success: #2f9d63;
+  --success-subtle: #e7f6ee;
+  --warning: var(--nyan-fire);
+  --warning-subtle: #fef5e0;
+  --danger: var(--nyan-danger);
+  --danger-subtle: #fdecef;
+  --info: var(--nyan-ocean);
+  --info-subtle: #e5f6f4;
+  --purple: #7a62c4;
+  --purple-subtle: #f1edfc;
+
+  /* Bootstrap 5 Sync */
+  --bs-body-bg: var(--nyan-paper);
+  --bs-body-color: var(--nyan-ink);
+  --bs-primary: var(--nyan-fire);
+  --bs-primary-rgb: 239, 165, 58;
+  --bs-link-color: var(--nyan-mint);
+  --bs-link-hover-color: var(--nyan-sidebar);
+  --bs-border-color: var(--nyan-ink-line);
+  --bs-focus-ring-color: rgba(239, 165, 58, 0.3);
+}
+
+/* ==========================================================================
+   MULTI-PALETTE CUTE THEMES (Switchable via Topbar Cat Button or Theme Modal)
+   ========================================================================== */
+
+/* 1. Lavender Violet (Classic Nyan Violet) */
+html[data-scheme="lavender"],
+html[data-scheme="purple"] {
+  --nyan-paper: #f6f5fc;
+  --nyan-paper-grid: #eceaf7;
+  --nyan-paper-deep: #ddd9ef;
+  --nyan-surface-card: #fcfbff;
+  --nyan-ink: #2d2a40;
+  --nyan-ink-deep: #201d30;
+  --nyan-ink-soft: #8884a3;
+  --nyan-text-subtle: #666282;
+  --nyan-ink-line: #e1deef;
+  --nyan-sidebar: #524a96;
+  --nyan-sidebar-deep: #3a3370;
+  --nyan-sidebar-soft: #6c64ad;
+  --nyan-sidebar-text: #f5f3ff;
+  --nyan-sidebar-muted: #b9b4d8;
+  --nyan-sidebar-active-bg: #f0b8d2;
+  --nyan-sidebar-active-ink: #201d30;
+  --nyan-fire: #7b6fd6;
+  --nyan-fire-deep: #6356c4;
+  --nyan-on-fire: #ffffff;
+  --nyan-gold: #e2a6c6;
+  --primary: #7b6fd6;
+  --primary-hover: #6356c4;
+  --primary-subtle: #f1effc;
+  --primary-border: #d5cff7;
+  --bs-primary: #7b6fd6;
+  --bs-primary-rgb: 123, 111, 214;
+}
+
+/* 2. Sakura Peach (Sweet Berry & Cream) */
+html[data-scheme="sakura"],
+html[data-scheme="rose"] {
+  --nyan-paper: #fff7f8;
+  --nyan-paper-grid: #fcecef;
+  --nyan-paper-deep: #f6dce1;
+  --nyan-surface-card: #fffcfd;
+  --nyan-ink: #3c222a;
+  --nyan-ink-deep: #29141b;
+  --nyan-ink-soft: #9e7582;
+  --nyan-text-subtle: #78535f;
+  --nyan-ink-line: #f0d7dc;
+  --nyan-sidebar: #8c3b55;
+  --nyan-sidebar-deep: #6b293f;
+  --nyan-sidebar-soft: #a8526e;
+  --nyan-sidebar-text: #fff5f7;
+  --nyan-sidebar-muted: #eabac9;
+  --nyan-sidebar-active-bg: #ffd3a8;
+  --nyan-sidebar-active-ink: #3c222a;
+  --nyan-fire: #eb6a8c;
+  --nyan-fire-deep: #cc4d70;
+  --nyan-on-fire: #ffffff;
+  --nyan-gold: #ffc896;
+  --primary: #eb6a8c;
+  --primary-hover: #cc4d70;
+  --primary-subtle: #feeff3;
+  --primary-border: #f8c4d3;
+  --bs-primary: #eb6a8c;
+  --bs-primary-rgb: 235, 106, 140;
+}
+
+/* 3. Sky Mint (Fresh Coastal Breeze) */
+html[data-scheme="sky"],
+html[data-scheme="ocean"] {
+  --nyan-paper: #f3fafc;
+  --nyan-paper-grid: #e5f3f7;
+  --nyan-paper-deep: #d0e8f0;
+  --nyan-surface-card: #fbfeff;
+  --nyan-ink: #1d3240;
+  --nyan-ink-deep: #12222d;
+  --nyan-ink-soft: #6e8a9c;
+  --nyan-text-subtle: #4d6b7d;
+  --nyan-ink-line: #d4e5ec;
+  --nyan-sidebar: #255f73;
+  --nyan-sidebar-deep: #194757;
+  --nyan-sidebar-soft: #377990;
+  --nyan-sidebar-text: #eef9fc;
+  --nyan-sidebar-muted: #a6cddb;
+  --nyan-sidebar-active-bg: #f7d26a;
+  --nyan-sidebar-active-ink: #1d3240;
+  --nyan-fire: #3299b8;
+  --nyan-fire-deep: #227c98;
+  --nyan-on-fire: #ffffff;
+  --nyan-gold: #f7d26a;
+  --primary: #3299b8;
+  --primary-hover: #227c98;
+  --primary-subtle: #e7f6fa;
+  --primary-border: #b6e0ed;
+  --bs-primary: #3299b8;
+  --bs-primary-rgb: 50, 153, 184;
+}
+
+/* 4. Sunset Honey (Warm Terracotta & Peach) */
+html[data-scheme="sunset"] {
+  --nyan-paper: #fff8f1;
+  --nyan-paper-grid: #faede0;
+  --nyan-paper-deep: #f0dac4;
+  --nyan-surface-card: #fffcf8;
+  --nyan-ink: #382519;
+  --nyan-ink-deep: #24160d;
+  --nyan-ink-soft: #967764;
+  --nyan-text-subtle: #735746;
+  --nyan-ink-line: #ebd8c6;
+  --nyan-sidebar: #7c4028;
+  --nyan-sidebar-deep: #5c2c1a;
+  --nyan-sidebar-soft: #99553a;
+  --nyan-sidebar-text: #fff5eb;
+  --nyan-sidebar-muted: #e0bba6;
+  --nyan-sidebar-active-bg: #f8c662;
+  --nyan-sidebar-active-ink: #382519;
+  --nyan-fire: #ea753c;
+  --nyan-fire-deep: #c95922;
+  --nyan-on-fire: #ffffff;
+  --primary: #ea753c;
+  --primary-hover: #c95922;
+  --primary-subtle: #fff0e6;
+  --primary-border: #f7ccb2;
+  --bs-primary: #ea753c;
+  --bs-primary-rgb: 234, 117, 60;
+}
+
+/* 5. Cozy Dark Mode (Keeps Vibrant Bento Cards & Tinted Sidebar like NyanEnglish!) */
+html[data-theme="dark"] {
+  --nyan-paper: #121722;
+  --nyan-paper-grid: #1c2231;
+  --nyan-paper-deep: #262d3f;
+  --nyan-sheet: #181d29;
+  --nyan-surface-card: #181d29;
+  --nyan-surface-raised: #202737;
+  --nyan-surface-muted: #1c2231;
+
+  --nyan-ink: #eef1f6;
+  --nyan-ink-deep: #f8f9fc;
+  --nyan-ink-soft: #9ea7b8;
+  --nyan-text-subtle: #bcc4d4;
+  --nyan-ink-line: #2d3446;
+
+  --nyan-sidebar: #39481f;
+  --nyan-sidebar-deep: #263110;
+  --nyan-sidebar-soft: #4e602c;
+  --nyan-sidebar-text: #fff6dd;
+  --nyan-sidebar-muted: #b1b993;
+
+  --shadow-card: 0 18px 38px -28px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-stamp: 0 3px 0 rgba(0, 0, 0, 0.45), 0 12px 24px -18px rgba(0, 0, 0, 0.65);
+  --shadow-stamp-white: 0 3px 0 #10141f, 0 8px 16px -14px rgba(0, 0, 0, 0.5);
+
+  --bg-canvas: var(--nyan-paper);
+  --bg-surface: var(--nyan-surface-card);
+  --bg-surface-subtle: var(--nyan-paper-grid);
+  --bg-surface-elevated: var(--nyan-surface-raised);
+  --paper: var(--nyan-surface-card);
+  --cream: var(--nyan-paper);
+  --ink: var(--nyan-ink);
+  --text-primary: var(--nyan-ink);
+  --text-secondary: var(--nyan-text-subtle);
+  --text-muted: var(--nyan-ink-soft);
+  --muted: var(--nyan-ink-soft);
+  --line: var(--nyan-ink-line);
+  --border-light: var(--nyan-ink-line);
+  --primary-subtle: rgba(239, 165, 58, 0.16);
+}
+
+html[data-theme="dark"][data-scheme="lavender"],
+html[data-theme="dark"][data-scheme="purple"] {
+  --nyan-sidebar: #3a3370;
+  --nyan-sidebar-deep: #282252;
+  --nyan-sidebar-soft: #4e468a;
+}
+
+html[data-theme="dark"][data-scheme="sakura"],
+html[data-theme="dark"][data-scheme="rose"] {
+  --nyan-sidebar: #6b293f;
+  --nyan-sidebar-deep: #4e1b2d;
+  --nyan-sidebar-soft: #853852;
+}
+
+html[data-theme="dark"][data-scheme="sky"],
+html[data-theme="dark"][data-scheme="ocean"] {
+  --nyan-sidebar: #1b4b5c;
+  --nyan-sidebar-deep: #123440;
+  --nyan-sidebar-soft: #286278;
+}
+
+/* ==========================================================================
+   GLOBAL TYPOGRAPHY, SELECTION & SCROLLBAR POLISH
+   ========================================================================== */
+
+body {
+  font-family: "Nunito", "Noto Sans", system-ui, -apple-system, sans-serif !important;
+  font-weight: 700;
+  background-color: var(--nyan-paper) !important;
+  color: var(--nyan-ink) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-font="manrope"] body {
+  font-family: "Manrope", "Nunito", system-ui, sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6, .fw-bold, .fw-800 {
+  font-family: "Nunito", "Noto Sans", system-ui, sans-serif;
+  letter-spacing: 0;
+  color: var(--nyan-ink-deep);
+}
+
+h1, h2, .display-3, .display-4, .display-5 {
+  font-weight: 900 !important;
+}
+
+h3, h4, h5, h6 {
+  font-weight: 800;
+}
+
+p, .small, small, .form-control, .form-select, td, li {
+  font-weight: 600;
+}
+
+.nyan-reading-body, .lesson-content, article p {
+  font-family: "Noto Sans", "Nunito", system-ui, sans-serif;
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--nyan-fire);
+  color: var(--nyan-paper);
+}
+
+/* Ultra-Slim Warm Pill Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--nyan-ink) 18%, transparent);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--nyan-ink) 32%, transparent);
+}
+
+/* Main Content Area Background */
+.nyan-main-shell,
+.bg-light-subtle {
+  background-color: var(--nyan-paper) !important;
+}
+
+/* ==========================================================================
+   SIGNATURE KEYFRAMES & MOTION LIBRARY
+   ========================================================================== */
+
+@keyframes nyan-card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cat-flag-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes nyan-cloud-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes nyan-cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes nyan-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0px) scale(0.7) rotate(-8deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 18px) scale(1) rotate(5deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, 148px) scale(0.96) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 178px) scale(0.6) rotate(4deg);
+  }
+}
+
+@keyframes nyan-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(16deg);
+  }
+}
+
+@keyframes nyan-snow-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(28px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nyan-pocket-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nyan-cat-squish {
+  0%   { transform: scale(1, 1); }
+  25%  { transform: scale(1.09, 0.9); }
+  55%  { transform: scale(0.96, 1.05); }
+  80%  { transform: scale(1.02, 0.98); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes nyan-heart-float {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.5) rotate(-12deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -32px) scale(1.15) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -74px) scale(0.8) rotate(-6deg);
+  }
+}
+
+@keyframes nyan-mug-wave {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes nyan-modal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes nyan-ear-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes nyan-moon-glow {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(255, 240, 196, 0.55)); }
+  50% { filter: drop-shadow(0 0 32px rgba(255, 240, 196, 0.85)); }
+}
+
+/* ==========================================================================
+   TACTILE 3D STAMP BUTTONS & CONTROLS
+   ========================================================================== */
+
+.btn {
+  font-family: "Nunito", "Noto Sans", system-ui, sans-serif;
+  font-weight: 800;
+  border-radius: var(--radius-control);
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 150ms ease,
+              border-color 150ms ease,
+              box-shadow 150ms ease,
+              filter 150ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px) !important;
+}
+
+.btn-primary,
+.btn-nyan-fire {
+  background-color: var(--nyan-fire) !important;
+  border: 1px solid var(--nyan-fire-deep) !important;
+  color: var(--nyan-on-fire) !important;
+  box-shadow: var(--shadow-stamp-fire) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-nyan-fire:hover {
+  background-color: color-mix(in srgb, var(--nyan-fire) 90%, #ffffff) !important;
+  border-color: var(--nyan-fire-deep) !important;
+  color: var(--nyan-on-fire) !important;
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+.btn-primary:active,
+.btn-nyan-fire:active {
+  box-shadow: 0 1px 0 var(--nyan-fire-deep) !important;
+}
+
+.btn-nyan-ink {
+  background-color: var(--nyan-ink) !important;
+  border: 1px solid var(--nyan-ink-deep) !important;
+  color: var(--nyan-paper) !important;
+  box-shadow: var(--shadow-stamp-ink) !important;
+  border-radius: var(--radius-control);
+  font-weight: 800;
+}
+
+.btn-nyan-ink:hover {
+  background-color: var(--nyan-ink-deep) !important;
+  color: var(--nyan-paper) !important;
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .btn-nyan-ink {
+  background-color: #2c354c !important;
+  border-color: #3f4b69 !important;
+  color: #fffaf0 !important;
+}
+
+.btn-light,
+.btn-nyan-white {
+  background-color: var(--nyan-surface-raised) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  color: var(--nyan-ink) !important;
+  box-shadow: var(--shadow-stamp-white) !important;
+}
+
+.btn-light:hover,
+.btn-nyan-white:hover {
+  background-color: var(--nyan-paper-grid) !important;
+  border-color: var(--nyan-fire) !important;
+  color: var(--nyan-ink) !important;
+  transform: translateY(-1px);
+}
+
+.btn-warning {
+  background-color: var(--nyan-gold) !important;
+  border: 1px solid var(--nyan-fire-deep) !important;
+  color: var(--nyan-ink-deep) !important;
+  box-shadow: 0 3px 0 var(--nyan-fire-deep) !important;
+}
+
+.btn-success {
+  background-color: var(--illo-green) !important;
+  border-color: #2f7d56 !important;
+  box-shadow: 0 3px 0 #2f7d56 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   COZY STORYBOOK CARDS, MODALS, INPUTS & TINT CARDS
+   ========================================================================== */
+
+.card,
+.card-modern,
+.vocab-card,
+.filter-box {
+  background-color: var(--nyan-surface-card) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: transform 200ms var(--ease-expo), border-color 180ms ease, box-shadow 200ms ease;
+}
+
+.card-modern:hover,
+.vocab-card-hover:hover,
+.transition-hover:hover {
+  border-color: color-mix(in srgb, var(--nyan-fire) 65%, var(--nyan-ink-line)) !important;
+  transform: translateY(-2px);
+}
+
+/* Subtle Corner Quarter-Circle Storybook Card Blob */
+.nyan-blob-card {
+  position: relative;
+  overflow: hidden;
+}
+.nyan-blob-card::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--nyan-ink-line) 42%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+.nyan-blob-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dashed Empty / Personal Set Card (like NyanEnglish "Bộ từ của tôi") */
+.nyan-dashed-card {
+  background-color: var(--nyan-surface-card) !important;
+  border: 1.5px dashed var(--nyan-ink-line) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+.nyan-dashed-card:hover {
+  border-color: var(--nyan-fire) !important;
+}
+
+/* Dynamic Pastel Tint Card System (color-mix powered!) */
+.tint-card {
+  --tint: var(--tint-amber);
+  --tint-mix: 18%;
+  background-color: color-mix(in srgb, var(--tint) var(--tint-mix), var(--nyan-surface-raised));
+  border: 1px solid color-mix(in srgb, var(--tint) 24%, transparent);
+  border-radius: var(--radius-lg);
+  color: var(--nyan-ink);
+  transition: background-color 200ms ease, transform 180ms var(--ease-expo), border-color 180ms ease;
+}
+
+.tint-card:hover {
+  --tint-mix: 32%;
+  border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+  transform: translateY(-2px);
+}
+
+html[data-theme="dark"] .tint-card {
+  --tint-mix: 18%;
+  background-color: color-mix(in srgb, var(--tint) var(--tint-mix), #1c2231);
+  color: var(--nyan-ink);
+}
+html[data-theme="dark"] .tint-card:hover {
+  --tint-mix: 30%;
+}
+
+.tint-amber  { --tint: #f6c453; }
+.tint-pink   { --tint: #f09ab0; }
+.tint-sky    { --tint: #3aa6b8; }
+.tint-green  { --tint: #4fb073; }
+.tint-coral  { --tint: #e8727b; }
+.tint-purple { --tint: #9482e8; }
+.tint-orange { --tint: #f29d4b; }
+
+/* Inputs & Selects */
+.form-control,
+.form-select {
+  background-color: var(--nyan-surface-raised) !important;
+  border: 1.5px solid var(--nyan-ink-line) !important;
+  border-radius: var(--radius-control) !important;
+  color: var(--nyan-ink) !important;
+  font-weight: 700;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--nyan-fire) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nyan-fire) 22%, transparent) !important;
+}
+
+/* Modals */
+.modal-content {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  background-color: var(--nyan-surface-raised) !important;
+  box-shadow: 0 24px 48px -20px rgba(31, 40, 15, 0.35) !important;
+  animation: nyan-modal-in 0.22s var(--ease-expo) both;
+}
+
+/* Page Header Cards (Vocabulary, Lessons, Grammar, Exams, Progress) */
+.page-header-card {
+  background: color-mix(in srgb, var(--nyan-gold) 15%, var(--nyan-surface-card)) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .page-header-card {
+  background: color-mix(in srgb, var(--nyan-gold) 10%, var(--nyan-surface-card)) !important;
+}
+
+/* ==========================================================================
+   APP SHELL: RICH CONTRASTING MATCHA OLIVE SIDEBAR + WARM CREAM TOPBAR
+   ========================================================================== */
+
+.nyan-app-frame {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--nyan-paper);
+}
+
+/* Desktop Collapsible Sidebar (Rich Contrasting Anchor!) */
+.app-sidebar {
+  width: 222px !important;
+  background: var(--nyan-sidebar) !important;
+  color: var(--nyan-sidebar-text) !important;
+  border-right: none !important;
+  transition: width 300ms var(--ease-expo) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.app-sidebar.collapsed {
+  width: 72px !important;
+}
+
+.app-sidebar .sidebar-brand-bar {
+  padding: 16px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--nyan-sidebar-text);
+  text-decoration: none;
+}
+
+.app-sidebar.collapsed .sidebar-brand-text,
+.app-sidebar.collapsed .sidebar-collapse-label,
+.app-sidebar.collapsed .sidebar-premium-copy,
+.app-sidebar.collapsed .sidebar-badge-free {
+  display: none !important;
+}
+
+.app-sidebar.collapsed .sidebar-brand-bar {
+  justify-content: center;
+  padding: 16px 8px 10px;
+}
+
+.nyan-brand-cat-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 200ms var(--ease-spring);
+}
+
+a:hover .nyan-brand-cat-badge {
+  transform: rotate(-6deg) scale(1.07);
+}
+
+.nyan-brand-wordmark {
+  font-weight: 900;
+  font-size: 1.06rem;
+  letter-spacing: -0.01em;
+  color: var(--nyan-sidebar-text);
+}
+
+.nyan-brand-wordmark .brand-accent {
+  color: var(--nyan-gold);
+}
+
+/* Sidebar Headings & Links */
+.app-sidebar .sidebar-heading,
+.offcanvas .sidebar-heading {
+  color: var(--nyan-sidebar-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 10px 4px !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-sidebar .nav-link-modern,
+.offcanvas .nav-link-modern {
+  color: var(--nyan-sidebar-text) !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  border-radius: var(--radius-control) !important;
+  padding: 8px 11px !important;
+  gap: 10px !important;
+  background: transparent;
+  transition: background-color 150ms ease, transform 150ms ease, color 150ms ease, box-shadow 150ms ease !important;
+}
+
+.app-sidebar .nav-link-modern:hover,
+.offcanvas .nav-link-modern:hover {
+  background: color-mix(in srgb, var(--nyan-sidebar-soft) 68%, transparent) !important;
+  color: #ffffff !important;
+  transform: translateX(2px);
+}
+
+.app-sidebar .nav-link-modern.active,
+.offcanvas .nav-link-modern.active {
+  background: var(--nyan-sidebar-active-bg) !important;
+  color: var(--nyan-sidebar-active-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--nyan-fire-deep), transparent 35%) !important;
+}
+
+.app-sidebar .nav-link-modern.active svg,
+.app-sidebar .nav-link-modern.active i,
+.offcanvas .nav-link-modern.active svg,
+.offcanvas .nav-link-modern.active i {
+  color: var(--nyan-sidebar-active-ink) !important;
+}
+
+.app-sidebar .nav-sublink,
+.offcanvas .nav-sublink {
+  color: color-mix(in srgb, var(--nyan-sidebar-text) 85%, transparent) !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+}
+
+.app-sidebar .nav-sublink:hover,
+.offcanvas .nav-sublink:hover {
+  background: color-mix(in srgb, var(--nyan-sidebar-soft) 55%, transparent) !important;
+  color: #ffffff !important;
+}
+
+.app-sidebar .nav-sublink.active,
+.offcanvas .nav-sublink.active {
+  background: var(--nyan-sidebar-active-bg) !important;
+  color: var(--nyan-sidebar-active-ink) !important;
+  font-weight: 800 !important;
+}
+
+.app-sidebar .sidebar-submenu {
+  border-left: 1.5px solid color-mix(in srgb, var(--nyan-sidebar-muted) 35%, transparent) !important;
+  margin-left: 18px !important;
+  padding-left: 8px !important;
+}
+
+/* Mobile Offcanvas inherits Cozy Olive Sidebar too! */
+#mobileSidebar {
+  background: var(--nyan-sidebar) !important;
+  color: var(--nyan-sidebar-text) !important;
+}
+
+/* Ensure Dark Mode keeps Rich Tinted Sidebar & Warm Canvas Topbar */
+html[data-theme="dark"] .app-sidebar,
+html[data-theme="dark"] #mobileSidebar {
+  background: var(--nyan-sidebar) !important;
+  background-color: var(--nyan-sidebar) !important;
+  border-color: transparent !important;
+}
+html[data-theme="dark"] .app-topbar {
+  background-color: var(--nyan-paper) !important;
+  border-color: var(--nyan-ink-line) !important;
+}
+
+/* Perfect Icon Centering in Collapsed Sidebar */
+.app-sidebar.collapsed .sidebar-menu .nav-link-modern {
+  justify-content: center !important;
+  padding: 10px 0 !important;
+  gap: 0 !important;
+}
+.app-sidebar.collapsed .sidebar-menu .nav-link-modern .app-icon,
+.app-sidebar.collapsed .sidebar-menu .nav-link-modern i {
+  margin: 0 !important;
+}
+
+/* Warm Cream Navbar on Non-Landing Public Pages (Login, Register, FAQ, How-to-Learn) */
+body:not(.landing-page) .app-navbar {
+  background: color-mix(in srgb, var(--nyan-paper) 92%, transparent) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nyan-ink-line) !important;
+}
+body:not(.landing-page) .app-navbar .navbar-brand,
+body:not(.landing-page) .app-navbar .nav-link {
+  color: var(--nyan-ink) !important;
+  font-weight: 800;
+}
+
+/* Preserve Vibrant Bento & Sky Modal Readability in Dark Mode */
+html[data-theme="dark"] .nyan-bento-goal,
+html[data-theme="dark"] .nyan-bento-goal .nyan-bento-title,
+html[data-theme="dark"] .nyan-bento-goal .hero-title-greeting {
+  color: var(--illo-ink) !important;
+}
+html[data-theme="dark"] .nyan-bento-streak,
+html[data-theme="dark"] .nyan-bento-today {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .nyan-bento-next {
+  background: var(--nyan-surface-card) !important;
+  border-color: var(--nyan-ink-line) !important;
+}
+html[data-theme="dark"] .nyan-sky-modal-header,
+html[data-theme="dark"] .nyan-sky-modal-header h3,
+html[data-theme="dark"] .nyan-sky-modal-header p {
+  color: var(--illo-ink) !important;
+}
+
+/* Sidebar Collapse Toggle & Cozy Premium Card */
+.sidebar-collapse-btn {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--nyan-sidebar-muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.sidebar-collapse-btn:hover {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--nyan-sidebar-soft) 45%, transparent);
+}
+.app-sidebar.collapsed .sidebar-collapse-btn {
+  justify-content: center;
+}
+.app-sidebar.collapsed .sidebar-collapse-icon {
+  transform: rotate(180deg);
+}
+
+.sidebar-premium-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--nyan-sidebar-soft) 50%, transparent);
+  background: var(--nyan-sidebar-deep);
+  color: var(--nyan-sidebar-text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-expo), background-color 180ms ease;
+}
+.sidebar-premium-card:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--nyan-sidebar-deep) 80%, #000000);
+}
+.app-sidebar.collapsed .sidebar-premium-card {
+  justify-content: center;
+  padding: 10px 6px;
+}
+
+.app-sidebar .sidebar-profile,
+#mobileSidebar .sidebar-profile {
+  background: var(--nyan-sidebar-deep) !important;
+  border-top: 1px solid color-mix(in srgb, var(--nyan-sidebar-soft) 45%, transparent) !important;
+}
+.app-sidebar .sidebar-profile .text-dark,
+#mobileSidebar .sidebar-profile .text-dark {
+  color: var(--nyan-sidebar-text) !important;
+}
+.app-sidebar .sidebar-profile .text-muted,
+#mobileSidebar .sidebar-profile .text-muted {
+  color: var(--nyan-sidebar-muted) !important;
+}
+.app-sidebar .profile-avatar-circle,
+#mobileSidebar .profile-avatar-circle {
+  background: var(--nyan-ocean) !important;
+  color: #ffffff !important;
+  font-weight: 900;
+  border: 2px solid color-mix(in srgb, var(--nyan-gold) 70%, transparent);
+}
+
+/* ==========================================================================
+   SLIM WARM CREAM TOPBAR & CONFETTI BUTTONS
+   ========================================================================== */
+
+.app-topbar {
+  background-color: var(--nyan-paper) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--nyan-ink-line) 70%, transparent) !important;
+  min-height: 58px;
+  padding: 8px 20px !important;
+  z-index: 25;
+}
+
+.nyan-topbar-title {
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--nyan-fire);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Square Cute Header Icon Buttons (34x34, lift -2px hover, squish 90% click!) */
+.topbar-icon-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: var(--radius-control) !important;
+  background-color: var(--nyan-surface-raised) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  color: var(--nyan-ink) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-spring), background-color 150ms ease, border-color 150ms ease !important;
+}
+
+.topbar-icon-btn:hover {
+  transform: translateY(-2px) !important;
+  background-color: var(--nyan-paper-grid) !important;
+  border-color: var(--nyan-fire) !important;
+}
+
+.topbar-icon-btn:active {
+  transform: scale(0.9) !important;
+}
+
+/* Pure-CSS Confetti Polka-Dot Gradient Button (like NyanEnglish "Mời bạn"!) */
+.nyan-confetti-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px 0 9px;
+  border-radius: var(--radius-control);
+  border: 1px solid color-mix(in srgb, var(--nyan-gold) 70%, var(--nyan-ink-line));
+  color: var(--nyan-ink) !important;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+  background-image:
+    radial-gradient(circle, var(--nyan-fire) 1.5px, transparent 1.7px),
+    radial-gradient(circle, var(--nyan-mint) 1.5px, transparent 1.7px),
+    radial-gradient(circle, var(--illo-pink) 1.5px, transparent 1.7px),
+    radial-gradient(circle, var(--nyan-gold) 1.6px, transparent 1.8px),
+    linear-gradient(120deg, #fff6dd 0%, #fef0c7 52%, #ffe9c2 100%);
+  background-size: 44px 36px, 52px 36px, 38px 36px, 60px 36px, 100% 100%;
+  background-position: 8px 5px, 26px 24px, 42px 8px, 16px 22px, 0 0;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--nyan-fire-deep) 40%, transparent);
+  transition: transform 160ms var(--ease-spring), filter 150ms ease;
+}
+
+html[data-theme="dark"] .nyan-confetti-btn {
+  background-image:
+    radial-gradient(circle, var(--nyan-fire) 1.5px, transparent 1.7px),
+    radial-gradient(circle, var(--illo-green) 1.5px, transparent 1.7px),
+    radial-gradient(circle, var(--illo-pink) 1.5px, transparent 1.7px),
+    linear-gradient(120deg, #2b2738 0%, #2d2921 100%);
+  border-color: #463f33;
+  color: #fff6dd !important;
+}
+
+.nyan-confetti-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+.nyan-confetti-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Random Palette Cat Switcher Button */
+.nyan-palette-cat-btn svg {
+  transition: transform 240ms var(--ease-spring);
+}
+.nyan-palette-cat-btn:hover svg {
+  transform: rotate(-10deg) scale(1.1);
+}
+.nyan-palette-cat-btn.is-spinning svg {
+  animation: nyan-cat-squish 0.42s var(--ease-spring);
+}
+
+/* Topbar Pills (Streak, Level, User Profile) */
+.topbar-pill {
+  height: 36px !important;
+  border-radius: var(--radius-control) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  background-color: var(--nyan-surface-raised) !important;
+  color: var(--nyan-ink) !important;
+  font-weight: 800 !important;
+  padding: 0 11px !important;
+  transition: transform 150ms var(--ease-spring), border-color 150ms ease !important;
+}
+.topbar-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--nyan-fire) !important;
+}
+
+.nyan-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 3px 12px 3px 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--nyan-ink-line);
+  background: var(--nyan-surface-raised);
+  color: var(--nyan-ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: transform 150ms var(--ease-spring), border-color 150ms ease;
+}
+.nyan-user-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--nyan-fire);
+  color: var(--nyan-ink);
+}
+.nyan-user-pill-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--nyan-ocean);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   COZY 5-CARD DASHBOARD BENTO GRID (EXACT NYANENGLISH LAYOUT & EFFECTS!)
+   ========================================================================== */
+
+.nyan-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1199.98px) {
+  .nyan-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nyan-bento-rhythm {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .nyan-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .nyan-bento-rhythm {
+    grid-column: span 1;
+  }
+}
+
+.nyan-bento-card {
+  border-radius: var(--radius-bento);
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  animation: nyan-card-in 0.45s var(--ease-expo) both;
+  animation-delay: calc(var(--bento-i, 0) * 65ms);
+}
+
+.nyan-bento-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+/* CARD 1: Honey-Yellow Goal & Interactive Falling Manifest Cloud */
+.nyan-bento-goal {
+  background: var(--bento-yellow);
+  color: var(--illo-ink);
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 34px -26px rgba(173, 122, 16, 0.55);
+}
+
+.nyan-bento-goal .nyan-bento-title,
+.nyan-bento-goal h3,
+.nyan-bento-goal h4 {
+  color: var(--illo-ink) !important;
+}
+
+.nyan-bento-goal.has-custom-media {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+.nyan-bento-goal.has-custom-media .nyan-bento-title,
+.nyan-bento-goal.has-custom-media .hero-title-greeting,
+.nyan-bento-goal.has-custom-media .hero-subtitle-greeting {
+  color: #ffffff !important;
+}
+
+.nyan-goal-cloud-btn {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  animation: nyan-cloud-bob 3.6s ease-in-out infinite;
+  transition: transform 180ms var(--ease-spring);
+  z-index: 6;
+}
+.nyan-goal-cloud-btn:hover {
+  transform: scale(1.08);
+}
+.nyan-goal-cloud-btn:active {
+  transform: scale(0.94);
+}
+.nyan-goal-cloud-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--illo-ink);
+  pointer-events: none;
+}
+
+.nyan-goal-drop-zone {
+  position: absolute;
+  top: 66px;
+  right: 16px;
+  width: 145px;
+  height: 215px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.nyan-falling-badge {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -4px rgba(58, 52, 80, 0.25);
+  animation: nyan-drop-fall 2.6s cubic-bezier(0.32, 0.08, 0.58, 1) forwards;
+}
+
+.nyan-umbrella-cat-wrap {
+  position: absolute;
+  right: 8px;
+  bottom: -6px;
+  width: 148px;
+  pointer-events: none;
+  z-index: 5;
+  transition: transform 240ms var(--ease-spring);
+}
+.nyan-bento-goal:hover .nyan-umbrella-cat-wrap {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.nyan-goal-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 249, 238, 0.82);
+  color: var(--illo-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.nyan-goal-dark-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--illo-ink);
+  color: #fff9ee !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  width: fit-content;
+  box-shadow: 0 3px 0 rgba(25, 20, 40, 0.35);
+  transition: transform 160ms var(--ease-spring), filter 150ms ease;
+}
+.nyan-goal-dark-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* CARD 2: Crisp Warm-White "Học gì tiếp." Card with Cat-Ear Banner & 2x5 Pastel Grid */
+.nyan-bento-next {
+  background: var(--nyan-surface-card);
+  border: 1px solid var(--nyan-ink-line);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 390px;
+}
+
+/* Progress Bar with Tiny Cat Head Rider! */
+.nyan-cat-progress-wrap {
+  position: relative;
+  margin-top: 12px;
+  margin-bottom: 18px;
+}
+.nyan-cat-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--illo-green) 16%, var(--nyan-paper-grid));
+  overflow: hidden;
+}
+.nyan-cat-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4fb073 0%, #3f9e6e 100%);
+  transition: width 600ms var(--ease-expo);
+}
+.nyan-cat-progress-rider {
+  position: absolute;
+  top: -11px;
+  transform: translateX(-35%);
+  transition: left 600ms var(--ease-expo);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+}
+
+/* Caramel Cat-Ear CTA Banner */
+.nyan-cat-ear-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, #f6c453 62%, #3a3450);
+  color: #fffaf0 !important;
+  text-decoration: none;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 0 color-mix(in srgb, #8e6c34 75%, transparent);
+  transition: transform 180ms var(--ease-expo), filter 160ms ease;
+}
+.nyan-cat-ear-cta::before,
+.nyan-cat-ear-cta::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 24px;
+  height: 16px;
+  background: color-mix(in srgb, #f6c453 62%, #3a3450);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  border-radius: 4px;
+  transition: transform 220ms var(--ease-spring);
+}
+.nyan-cat-ear-cta::before { left: 18px; }
+.nyan-cat-ear-cta::after  { right: 20px; }
+
+.nyan-cat-ear-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+.nyan-cat-ear-cta:hover::before {
+  transform: rotate(-8deg) translateY(-1px);
+}
+.nyan-cat-ear-cta:hover::after {
+  transform: rotate(8deg) translateY(-1px);
+}
+
+.nyan-cat-ear-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--illo-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-spring);
+}
+.nyan-cat-ear-cta:hover .nyan-cat-ear-arrow {
+  transform: translateX(3px);
+}
+
+/* 2x5 Pastel Quick-Action Grid */
+.nyan-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.nyan-shortcut-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--nyan-ink) !important;
+}
+.nyan-shortcut-tile i {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+/* CARD 3: Cobalt Blue "Chuỗi ngày học." Card with Marshmallow Cat & Clothesline! */
+.nyan-bento-streak {
+  background: var(--bento-blue);
+  color: #ffffff;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 34px -26px rgba(32, 65, 118, 0.6);
+}
+.nyan-bento-streak .nyan-bento-title {
+  color: #ffffff !important;
+}
+
+.nyan-marshmallow-cat {
+  display: inline-block;
+  transform: rotate(-3deg);
+  transition: transform 240ms var(--ease-spring);
+  cursor: pointer;
+}
+.nyan-marshmallow-cat:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.nyan-streak-bubble {
+  background: #fffaf0;
+  color: var(--illo-ink);
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+  position: relative;
+  box-shadow: 0 6px 14px -8px rgba(15, 25, 60, 0.35);
+}
+.nyan-streak-bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  bottom: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fffaf0;
+}
+
+/* Clothesline 7-Day Cat Flags */
+.nyan-clothesline-wrap {
+  position: relative;
+  padding-top: 14px;
+  margin-top: 8px;
+}
+.nyan-clothesline-rope {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  pointer-events: none;
+}
+.nyan-clothesline-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+.cat-flag-sway {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: cat-flag-sway 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--flag-i, 0) * 0.24s);
+}
+
+/* CARD 4: Forest Green "Hôm nay." Card with Animated Cat Measuring Mug! */
+.nyan-bento-today {
+  background: var(--bento-green);
+  color: #ffffff;
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 34px -26px rgba(24, 82, 58, 0.55);
+}
+.nyan-bento-today .nyan-bento-title {
+  color: #ffffff !important;
+}
+
+.nyan-cat-mug-wrap {
+  display: inline-block;
+  transition: transform 240ms var(--ease-spring);
+  cursor: pointer;
+}
+.nyan-cat-mug-wrap:hover {
+  transform: rotate(-4deg) scale(1.05);
+}
+.nyan-mug-liquid-wave {
+  animation: nyan-mug-wave 3.4s ease-in-out infinite;
+}
+
+/* CARD 5: Twilight Sky "Nhịp học & Động lực" Card (Spans 2 Columns!) */
+.nyan-bento-rhythm {
+  grid-column: span 2;
+  background: linear-gradient(180deg, #54616f 0%, #7d8c9a 65%, #94a3ae 100%);
+  color: #ffffff;
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 34px -26px rgba(31, 40, 58, 0.55);
+}
+.nyan-bento-rhythm.sky-morning {
+  background: linear-gradient(160deg, #4b8ec9 0%, #86bce0 55%, #cce8ef 100%);
+}
+.nyan-bento-rhythm.sky-afternoon {
+  background: linear-gradient(160deg, #d98a4e 0%, #e9aa68 55%, #f7d795 100%);
+  color: var(--illo-ink);
+}
+.nyan-bento-rhythm.sky-night {
+  background: linear-gradient(160deg, #1d1a42 0%, #342e69 58%, #4d458a 100%);
+}
+.nyan-bento-rhythm .nyan-rhythm-stat {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+  transition: transform 180ms var(--ease-spring), background-color 180ms ease;
+}
+.nyan-bento-rhythm .nyan-rhythm-stat:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.24);
+}
+.nyan-bento-rhythm.sky-afternoon .nyan-rhythm-stat {
+  background: rgba(255, 250, 240, 0.52);
+  border-color: rgba(58, 52, 80, 0.12);
+}
+
+/* ==========================================================================
+   DRAGGABLE FLOATING POCKET CAT WIDGET (#supportFab)
+   ========================================================================== */
+
+.em-support-fab.nyan-pocket-cat {
+  position: fixed !important;
+  bottom: 20px;
+  right: 20px;
+  width: 60px !important;
+  height: 60px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  cursor: grab !important;
+  touch-action: none;
+  z-index: 1045 !important;
+  filter: var(--drop-float);
+  animation: nyan-pocket-in 0.45s var(--ease-spring) both;
+  transition: transform 180ms var(--ease-spring) !important;
+}
+.em-support-fab.nyan-pocket-cat:hover {
+  transform: translateY(-4px) scale(1.08) !important;
+  box-shadow: none !important;
+}
+.em-support-fab.nyan-pocket-cat:active,
+.em-support-fab.nyan-pocket-cat.is-dragging {
+  cursor: grabbing !important;
+  transform: scale(0.95) !important;
+}
+
+/* ==========================================================================
+   ONBOARDING SPOTLIGHT TOUR WITH PERCHED PEEKING CAT
+   ========================================================================== */
+
+.em-tour-spot {
+  border-radius: 20px !important;
+  box-shadow: 0 0 0 9999px rgba(18, 23, 34, 0.72), 0 0 0 4px var(--nyan-gold), 0 0 28px rgba(244, 202, 92, 0.65) !important;
+}
+
+.em-tour-card {
+  border-radius: 22px !important;
+  border: 1.5px solid var(--nyan-ink-line) !important;
+  background: var(--nyan-surface-raised) !important;
+  box-shadow: 0 24px 50px -18px rgba(18, 23, 34, 0.5) !important;
+  overflow: visible !important;
+}
+
+.nyan-tour-perched-cat {
+  position: absolute;
+  top: -42px;
+  right: 24px;
+  width: 72px;
+  height: 48px;
+  pointer-events: none;
+  animation: nyan-cloud-bob 3s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   WELCOME / PRO MODAL WITH SKY CLOUD HEADER & 6 PASTEL FEATURE CARDS
+   ========================================================================== */
+
+.nyan-sky-modal-header {
+  background: linear-gradient(180deg, #b8e1ff 0%, #d8f0ff 72%, #eef8ff 100%) !important;
+  color: var(--illo-ink) !important;
+  padding: 28px 28px 34px !important;
+  position: relative;
+  overflow: hidden;
+}
+.nyan-sky-modal-header h3,
+.nyan-sky-modal-header p {
+  color: var(--illo-ink) !important;
+}
+.nyan-sky-modal-body {
+  background: var(--nyan-surface-raised) !important;
+  border-radius: 22px 22px 0 0;
+  margin-top: -16px;
+  position: relative;
+  z-index: 3;
+}
+.nyan-modal-peeking-cat {
+  position: absolute;
+  right: 28px;
+  bottom: 4px;
+  width: 92px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PUBLIC LANDING PAGE: DYNAMIC SKY, PETTABLE HOODIE CAT, FLOATING PILL NAV
+   ========================================================================== */
+
+body.landing-page {
+  background-color: var(--nyan-paper) !important;
+}
+
+/* Morphing Floating Pill Navbar */
+.landing-page .app-navbar {
+  position: fixed !important;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1160px, calc(100% - 28px));
+  z-index: 1030;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transition: background-color 280ms var(--ease-expo),
+              box-shadow 280ms var(--ease-expo),
+              border-color 280ms ease,
+              padding 280ms var(--ease-expo),
+              width 280ms var(--ease-expo);
+}
+
+.landing-page .app-navbar .navbar-brand,
+.landing-page .app-navbar .nav-link {
+  color: #ffffff !important;
+  font-weight: 800;
+  transition: color 200ms ease, transform 160ms ease;
+}
+
+.landing-page .app-navbar .nav-link:hover {
+  color: var(--nyan-gold) !important;
+  transform: translateY(-1px);
+}
+
+.landing-page.sky-day-mode .app-navbar:not(.is-scrolled) .navbar-brand,
+.landing-page.sky-day-mode .app-navbar:not(.is-scrolled) .nav-link {
+  color: var(--illo-ink) !important;
+}
+
+.landing-page .app-navbar.is-scrolled {
+  width: min(980px, calc(100% - 24px));
+  background: color-mix(in srgb, var(--nyan-surface-raised) 92%, transparent) !important;
+  backdrop-filter: blur(16px) !important;
+  border-color: var(--nyan-ink-line) !important;
+  box-shadow: 0 14px 32px -16px rgba(31, 40, 15, 0.28) !important;
+  padding: 7px 18px !important;
+}
+
+.landing-page .app-navbar.is-scrolled .navbar-brand,
+.landing-page .app-navbar.is-scrolled .nav-link {
+  color: var(--nyan-ink) !important;
+}
+
+/* Landing Hero Sky Canvas */
+.nyan-landing-hero {
+  position: relative;
+  min-height: 92vh;
+  padding-top: 96px;
+  padding-bottom: 90px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0c1438 0%, #1f2a63 52%, #4a4a8c 88%, #8a7fc0 100%);
+  color: #ffffff;
+  transition: background 450ms ease;
+}
+
+.landing-page.sky-day-mode .nyan-landing-hero {
+  background: linear-gradient(180deg, #9dd4ff 0%, #cbe8ff 54%, #eef8ff 92%, #fffaf0 100%);
+  color: var(--illo-ink);
+}
+
+.landing-page.sky-day-mode .nyan-landing-hero h1,
+.landing-page.sky-day-mode .nyan-landing-hero .nyan-hero-sub {
+  color: var(--illo-ink) !important;
+}
+
+.nyan-sky-moon {
+  position: absolute;
+  top: 13%;
+  right: 30%;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9df 0%, #fff0c4 65%, #f5da92 100%);
+  animation: nyan-moon-glow 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.landing-page.sky-day-mode .nyan-sky-moon {
+  background: radial-gradient(circle at 40% 40%, #fff7b8 0%, #ffd55a 70%, #f5a623 100%);
+  box-shadow: 0 0 48px rgba(255, 213, 90, 0.85);
+}
+
+.nyan-sky-cloud {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.36;
+  animation: nyan-cloud-drift 12s ease-in-out infinite;
+  z-index: 1;
+}
+
+.landing-page.sky-day-mode .nyan-sky-cloud {
+  opacity: 0.9;
+}
+
+.nyan-sky-star {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff7d6;
+  animation: nyan-twinkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.landing-page.sky-day-mode .nyan-sky-star {
+  opacity: 0;
+}
+
+.nyan-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.nyan-snowflake {
+  position: absolute;
+  top: -24px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  animation: nyan-snow-fall linear infinite;
+  user-select: none;
+}
+
+.landing-page.sky-day-mode .nyan-snowflake {
+  color: #f4a4be;
+}
+
+/* Smooth Curved Snow/Paper Hill Wave at Bottom of Hero */
+.nyan-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 76px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Giant Interactive Pettable Hoodie Cat */
+.nyan-hero-cat-btn {
+  position: absolute;
+  right: -24px;
+  bottom: -14px;
+  width: min(560px, 52vw);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 6;
+  transform-origin: bottom center;
+  transition: transform 240ms var(--ease-spring);
+}
+.nyan-hero-cat-btn:hover {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
+.nyan-hero-cat-btn.is-petted {
+  animation: nyan-cat-squish 0.48s var(--ease-spring);
+}
+
+@media (max-width: 991.98px) {
+  .nyan-hero-cat-btn {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(360px, 85vw);
+    margin: 24px auto -40px;
+    display: block;
+  }
+}
+
+.nyan-pet-bubble {
+  position: absolute;
+  top: -12px;
+  left: 16%;
+  background: #fffaf0;
+  color: var(--illo-ink);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px 16px;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px -10px rgba(15, 20, 48, 0.45);
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  transition: opacity 220ms ease, transform 240ms var(--ease-spring);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 12;
+}
+.nyan-pet-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.nyan-floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2000;
+  font-size: 1.3rem;
+  animation: nyan-heart-float 0.95s ease-out forwards;
+}
+
+/* Sprout-Flanked Period Headings ("🌱 EnglishMate có gì. 🌱") */
+.nyan-sprout-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 900;
+  color: var(--nyan-ink-deep);
+}
+
+/* 4 Pastel Offer Cards with Peeking Cats */
+.nyan-offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 175px;
+  border-radius: 28px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--nyan-ink-deep) !important;
+  overflow: hidden;
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms ease;
+}
+.nyan-offer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px -22px rgba(31, 40, 15, 0.32);
+}
+.nyan-offer-card .nyan-offer-cat {
+  position: absolute;
+  right: 12px;
+  bottom: -6px;
+  width: 108px;
+  transition: transform 240ms var(--ease-spring);
+}
+.nyan-offer-card:hover .nyan-offer-cat {
+  transform: translateY(-5px) rotate(-4deg);
+}
+
+/* Pastel Pill FAQ Accordion */
+.nyan-faq-item {
+  border-radius: 22px !important;
+  background: color-mix(in srgb, var(--nyan-gold) 22%, var(--nyan-surface-card)) !important;
+  border: 1px solid color-mix(in srgb, var(--nyan-gold) 35%, transparent) !important;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+.nyan-faq-item:hover {
+  transform: translateY(-2px);
+}
+.nyan-faq-btn {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--nyan-ink-deep);
+  text-align: left;
+  cursor: pointer;
+}
+.nyan-faq-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--nyan-surface-raised);
+  color: var(--nyan-ink-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 220ms var(--ease-spring);
+}
+.nyan-faq-btn[aria-expanded="true"] .nyan-faq-plus {
+  transform: rotate(45deg);
+}
+
+/* Trailing Golden Paw Prints on Right Edge of Landing Page */
+.nyan-paw-trail {
+  position: fixed;
+  right: 18px;
+  top: 30vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  pointer-events: none;
+  z-index: 20;
+}
+.nyan-paw-step {
+  opacity: 0;
+  transform: scale(0.6) rotate(-14deg);
+  transition: opacity 420ms ease, transform 420ms var(--ease-spring);
+}
+.nyan-paw-step:nth-child(even) {
+  transform: translateX(-14px) scale(0.6) rotate(14deg);
+}
+.nyan-paw-step.is-visible {
+  opacity: 0.45;
+  transform: scale(1) rotate(-12deg);
+}
+.nyan-paw-step:nth-child(even).is-visible {
+  opacity: 0.35;
+  transform: translateX(-14px) scale(1) rotate(12deg);
+}
+@media (max-width: 991.98px) {
+  .nyan-paw-trail { display: none; }
+}
+
+/* Night-Sky CTA + Giant Sparkle Wordmark Footer */
+.nyan-night-footer {
+  background: linear-gradient(180deg, #4b4a8c 0%, #242a61 42%, #11183c 100%);
+  color: #fffaf0;
+  position: relative;
+  overflow: hidden;
+}
+.nyan-giant-wordmark {
+  font-size: clamp(3rem, 11.5vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-align: center;
+  user-select: none;
+  color: #ffffff;
+}
+.nyan-giant-wordmark .accent-mate {
+  color: rgba(255, 250, 240, 0.56);
+}
+.nyan-sparkle-i {
+  position: relative;
+  display: inline-block;
+}
+.nyan-sparkle-star {
+  position: absolute;
+  top: -0.02em;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--nyan-gold);
+  animation: nyan-twinkle 2.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   AUTH PAGES (LOGIN / REGISTER) — COZY STORYBOOK SPLIT CARD
+   ========================================================================== */
+
+.auth-shell {
+  background: var(--nyan-paper) !important;
+}
+
+.auth-card {
+  border-radius: var(--radius-bento) !important;
+  border: 1px solid var(--nyan-ink-line) !important;
+  background: var(--nyan-surface-raised) !important;
+  box-shadow: 0 24px 50px -24px rgba(31, 40, 15, 0.25) !important;
+  overflow: hidden;
+}
+
+.auth-copy,
+.auth-copy.auth-copy-green {
+  background: linear-gradient(160deg, var(--nyan-sidebar) 0%, var(--nyan-sidebar-deep) 100%) !important;
+  color: var(--nyan-sidebar-text) !important;
+}
+
+.auth-copy .quote {
+  background: rgba(255, 246, 221, 0.12) !important;
+  border-left: 3px solid var(--nyan-gold) !important;
+  border-radius: 12px;
+  color: #fff6dd !important;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCE MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nyan-bento-card,
+  .cat-flag-sway,
+  .nyan-goal-cloud-btn,
+  .nyan-falling-badge,
+  .nyan-sky-moon,
+  .nyan-sky-cloud,
+  .nyan-sky-star,
+  .nyan-snowflake,
+  .nyan-mug-liquid-wave,
+  .em-support-fab.nyan-pocket-cat,
+  .nyan-tour-perched-cat {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.reduce-motion .nyan-bento-card,
+.reduce-motion .cat-flag-sway,
+.reduce-motion .nyan-goal-cloud-btn,
+.reduce-motion .nyan-falling-badge,
+.reduce-motion .nyan-sky-cloud,
+.reduce-motion .nyan-snowflake,
+.reduce-motion .nyan-mug-liquid-wave {
+  animation: none !important;
+  transition: none !important;
+}

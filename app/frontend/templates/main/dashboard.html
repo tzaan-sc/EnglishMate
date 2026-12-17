@@ -1,258 +1,354 @@
 {% extends "base.html" %}
-{% block title %}Dashboard · EnglishMate{% endblock %}
+{% from "partials/_nyan_cats.html" import cat_umbrella, cat_streak_face, cat_mug, cat_mini_head, paw_icon %}
+{% block title %}Tổng quan · EnglishMate{% endblock %}
 {% block content %}
-<div class="container-fluid max-w-7xl py-4">
+{% set streak_stat = current_user.get_streak_status() %}
+{% set daily_min_target = 20 %}
+{% set today_mug_pct = [100, ((today_time_spent_minutes / daily_min_target) * 100)|int]|min if daily_min_target > 0 else 0 %}
+{% set cat_rider_pct = [92, [6, level_progress_pct|int]|max]|min %}
 
-  
+<div class="container-fluid max-w-7xl py-3 py-lg-4">
 
-  <!-- TOP HERO & STATS ROW -->
-  <div class="row g-4 align-items-stretch mb-4">
-    <!-- LEFT: HERO GREETING & NEXT ACTIONS (COL-LG-8) -->
-    <div class="col-lg-8">
-      <div id="welcomeBanner" class="hero-welcome-card p-4 p-lg-5 h-100 d-flex flex-column justify-content-between position-relative overflow-hidden" style="min-height: 250px;">
-        <!-- Media Container Background for Custom Banner -->
-        <div id="bannerMediaContainer" class="position-absolute w-100 h-100 top-0 start-0" style="z-index: 1; pointer-events: none;"></div>
-        
-        <!-- Custom Media Smart Scrim Overlay (Only shown when custom banner is loaded) -->
-        <div id="bannerOverlay" class="position-absolute w-100 h-100 top-0 start-0 d-none" style="z-index: 1; background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.70) 55%, rgba(15, 23, 42, 0.3) 100%); pointer-events: none;"></div>
-        <div id="bannerPlaceholder" class="d-none" style="z-index: 2; pointer-events: none;"></div>
+  <!-- ======================================================================
+       COZY 5-CARD NYAN-INSPIRED INTERACTIVE BENTO GRID
+       ====================================================================== -->
+  <div class="nyan-bento-grid">
 
-        <!-- Custom Banner Controls (Top Right) -->
-        <div class="position-absolute d-flex align-items-center gap-2" style="top: 16px; right: 16px; z-index: 10;">
-          <button id="btnResetBanner"
-            class="btn btn-sm btn-light border d-none d-flex align-items-center justify-content-center shadow-2xs"
-            style="border-radius: 50%; width: 34px; height: 34px; color: #dc2626;"
-            title="Khôi phục nền mặc định">
-            <i class="ph-bold ph-x fs-6"></i>
-          </button>
-          <button id="btnChangeBanner"
-            class="btn btn-sm btn-light border d-flex align-items-center justify-content-center shadow-2xs"
-            style="border-radius: 50%; width: 34px; height: 34px; color: #64748b;"
-            title="Tùy chỉnh ảnh/video nền">
-            <i class="ph-bold ph-image fs-6"></i>
-          </button>
+    <!-- CARD 1: HONEY-YELLOW GOAL & INTERACTIVE FALLING MANIFEST CLOUD -->
+    <div id="welcomeBanner" class="nyan-bento-card nyan-bento-goal hero-welcome-card" style="--bento-i: 0;">
+      <!-- Custom Media Background Layers (Preserved for custom image/video banner feature) -->
+      <div id="bannerMediaContainer" class="position-absolute w-100 h-100 top-0 start-0" style="z-index: 1; pointer-events: none;"></div>
+      <div id="bannerOverlay" class="position-absolute w-100 h-100 top-0 start-0 d-none" style="z-index: 1; background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.55) 100%); pointer-events: none;"></div>
+      <div id="bannerPlaceholder" class="d-none" style="z-index: 2; pointer-events: none;"></div>
+
+      <!-- Subtle Custom Banner Controls -->
+      <div class="position-absolute d-flex align-items-center gap-1.5" style="top: 14px; right: 14px; z-index: 10;">
+        <button id="btnResetBanner"
+          class="btn btn-sm d-none d-flex align-items-center justify-content-center border-0"
+          style="border-radius: 50%; width: 30px; height: 30px; background: rgba(255,255,255,0.85); color: #dc2626;"
+          title="Khôi phục nền mặc định">
+          <i class="ph-bold ph-x"></i>
+        </button>
+        <button id="btnChangeBanner"
+          class="btn btn-sm d-flex align-items-center justify-content-center border-0"
+          style="border-radius: 50%; width: 30px; height: 30px; background: rgba(255,255,255,0.58); color: #3a3450;"
+          title="Tùy chỉnh ảnh/video nền">
+          <i class="ph-bold ph-image"></i>
+        </button>
+      </div>
+      <input type="file" id="bannerFileInput" accept="image/*,video/*" class="d-none">
+
+      <!-- Top Row: Title + Clickable Fluffy Cloud ("Bấm thử nè") -->
+      <div class="d-flex justify-content-between align-items-start gap-2 position-relative" style="z-index: 6;">
+        <div style="max-width: 60%;">
+          <div class="nyan-bento-title">Mục tiêu.</div>
+          <h3 class="hero-title-greeting fw-900 mb-0" style="font-size: 1.28rem; line-height: 1.25;">
+            Chào {{ current_user.full_name or current_user.username }}!
+          </h3>
         </div>
-        <input type="file" id="bannerFileInput" accept="image/*,video/*" class="d-none">
+        <button type="button" id="nyanGoalCloudBtn" class="nyan-goal-cloud-btn mt-3 me-2" title="Bấm để thả điểm & manifest vào ô mèo hứng!">
+          <svg width="108" height="62" viewBox="0 0 116 66" fill="none" aria-hidden="true">
+            <path d="M22 56H94C104 56 112 49 112 39C112 30 105 23 96 22C93 10 82 2 68 2C55 2 44 10 40 22C26 22 14 31 14 43C14 51 17 56 22 56Z" fill="#fffaf0"/>
+          </svg>
+          <span class="nyan-goal-cloud-label">Bấm thử nè</span>
+        </button>
+      </div>
 
-        <!-- Hero Content (Greeting & Subtitle) -->
-        <div class="position-relative" style="z-index: 2; max-width: 580px;">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 700; color: #059669;">
-            <i class="ph-bold ph-target"></i>
-            <span>Mục tiêu hôm nay</span>
-            <span style="opacity: 0.5;">•</span>
-            <span>1 bài học & 10 từ vựng</span>
-          </div>
-          <h2 class="hero-title-greeting fw-bold mb-2 text-dark" style="font-size: 1.85rem; letter-spacing: -0.02em;">
-            Chào mừng trở lại, {{ current_user.full_name or current_user.username }}! 👋
-          </h2>
-          <p class="hero-subtitle-greeting text-secondary mb-0" style="font-size: 0.92rem; line-height: 1.55;">
-            Mỗi ngày một chút kiến thức để làm chủ tiếng Anh tự tin và tự nhiên hơn.
-          </p>
-        </div>
+      <!-- Mini Ambient Clouds & Twinkling Sparkles -->
+      <svg class="position-absolute" style="top: 122px; right: 128px; width: 48px; opacity: 0.55; pointer-events: none; z-index: 2;" viewBox="0 0 80 42" fill="none" aria-hidden="true"><path d="M16 36H64C71 36 76 31 76 24C76 18 71 13 65 13C63 6 56 2 48 2C39 2 31 7 29 15C21 15 14 20 14 28C14 33 15 36 16 36Z" fill="#fffaf0"/></svg>
+      <svg class="position-absolute" style="top: 162px; right: 98px; width: 34px; opacity: 0.45; pointer-events: none; z-index: 2;" viewBox="0 0 80 42" fill="none" aria-hidden="true"><path d="M16 36H64C71 36 76 31 76 24C76 18 71 13 65 13C63 6 56 2 48 2C39 2 31 7 29 15C21 15 14 20 14 28C14 33 15 36 16 36Z" fill="#fffaf0"/></svg>
+      <span class="position-absolute" style="top: 112px; right: 76px; color: #fffaf0; font-size: 0.72rem; animation: nyan-twinkle 2.8s infinite; pointer-events: none; z-index: 2;">✦</span>
+      <span class="position-absolute" style="top: 178px; right: 24px; color: #fffaf0; font-size: 0.85rem; animation: nyan-twinkle 3.4s infinite 0.9s; pointer-events: none; z-index: 2;">✦</span>
 
-        <!-- Hero Actions / CTAs -->
-        <div class="d-flex flex-wrap align-items-center gap-2.5 pt-4 mt-2 position-relative" style="z-index: 2;">
-          {% if next_lesson %}
-          <a href="{{ next_lesson.url }}" class="btn btn-primary fw-bold px-4 py-2.5 rounded-pill shadow-xs d-inline-flex align-items-center gap-2" style="font-size: 0.9rem;">
-            <i class="ph-bold ph-play-circle fs-5"></i>
-            <span>Tiếp tục: {{ next_lesson.title|truncate(24) }}</span>
-          </a>
-          {% else %}
-          <a href="{{ url_for('learning.lessons') }}" class="btn btn-primary fw-bold px-4 py-2.5 rounded-pill shadow-xs d-inline-flex align-items-center gap-2" style="font-size: 0.9rem;">
-            <i class="ph-bold ph-play-circle fs-5"></i>
-            <span>Khám phá bài học</span>
-          </a>
-          {% endif %}
-          
-          {% if srs_due_count > 0 %}
-          <a href="{{ url_for('learning.game_lobby') }}" class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-pill shadow-2xs d-inline-flex align-items-center gap-2" style="font-size: 0.9rem;">
-            <i class="ph-bold ph-lightning fs-5"></i>
-            <span>Ôn {{ srs_due_count }} từ đến hạn</span>
-          </a>
-          {% endif %}
-          
-          <a href="{{ url_for('learning.vocabulary') }}" class="btn btn-light border fw-bold px-4 py-2.5 rounded-pill shadow-2xs text-dark d-inline-flex align-items-center gap-2" style="font-size: 0.9rem;">
-            <i class="ph-bold ph-cards fs-5 text-primary"></i>
-            <span>Từ vựng</span>
-          </a>
-          <a href="{{ url_for('learning.game_lobby') }}" class="btn btn-light border fw-bold px-4 py-2.5 rounded-pill shadow-2xs text-dark d-inline-flex align-items-center gap-2" style="font-size: 0.9rem;">
-            <i class="ph-bold ph-game-controller fs-5 text-primary"></i>
-            <span>Luyện Game</span>
-          </a>
+      <!-- Dynamic Falling Manifest Pills Zone -->
+      <div id="nyanGoalDropZone" class="nyan-goal-drop-zone" aria-hidden="true"></div>
+
+      <!-- Center Encouraging Message -->
+      <div class="position-relative my-auto py-2" style="z-index: 6; max-width: 58%;">
+        <div class="fw-900" style="font-size: 1.05rem; color: var(--illo-ink);">Chúc bạn đạt target!</div>
+        <div class="hero-subtitle-greeting small" style="color: rgba(58, 52, 80, 0.82); font-size: 0.8rem;">
+          Điểm đang rơi, ra hứng đi ✨
         </div>
+      </div>
+
+      <!-- Bottom Pills -->
+      <div class="d-flex flex-column gap-2 position-relative" style="z-index: 6; max-width: 62%;">
+        <span class="nyan-goal-pill-chip">
+          <span>Trình độ: {{ current_user.level or 'Beginner' }}</span>
+          <i class="ph-bold ph-clock"></i>
+        </span>
+        <a href="{{ url_for('main.profile') }}" class="nyan-goal-dark-pill">
+          <span>Chọn mục tiêu</span>
+          <i class="ph-bold ph-pencil-simple"></i>
+        </a>
+      </div>
+
+      <!-- Umbrella Cat Catching Falling Grades -->
+      <div class="nyan-umbrella-cat-wrap">
+        {{ cat_umbrella() }}
       </div>
     </div>
 
-    <!-- RIGHT: STREAK & QUICK STATS (COL-LG-4) -->
-    <div class="col-lg-4">
-      <div class="card-modern p-4 h-100 d-flex flex-column justify-content-between">
-        <!-- Streak Header & Counter -->
-        <div>
-          {% set streak_stat = current_user.get_streak_status() %}
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="text-muted small fw-bold text-uppercase" style="letter-spacing: 0.05em;">Chuỗi học tập</span>
-            <div class="d-flex align-items-center gap-1.5">
-              {% if (current_user.streak_freeze_count or 0) > 0 %}
-              <a href="{{ url_for('learning.gamification_hub', tab='challenges') }}" class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-2 py-1 text-decoration-none" style="font-size: 0.72rem; font-weight: 700;" title="Số lượt Đóng Băng Chuỗi đang có">
-                🧊 {{ current_user.streak_freeze_count }} Freeze
-              </a>
-              {% endif %}
-              <span class="badge bg-light text-muted border rounded-pill px-2.5 py-1" style="font-size: 0.72rem; font-weight: 700;">
-                Kỷ lục: {{ streak_stat.longest_streak }} ngày
-              </span>
+    <!-- CARD 2: WARM-WHITE "HỌC GÌ TIẾP." WITH CAT-EAR BANNER & 2x5 PASTEL TINT GRID -->
+    <div class="nyan-bento-card nyan-bento-next" style="--bento-i: 1;">
+      <div>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <div class="nyan-bento-title">Học gì tiếp.</div>
+            <div class="text-muted small" style="font-size: 0.78rem;">
+              Từ vựng đã học: <strong>{{ learned }}</strong> · Tiến độ cấp {{ level_progress_pct }}%
             </div>
           </div>
+          <a href="{{ url_for('learning.vocabulary') }}" class="badge rounded-pill px-2.5 py-1.5 text-decoration-none d-inline-flex align-items-center gap-1" style="background: var(--nyan-paper-grid); color: var(--nyan-ink); border: 1px solid var(--nyan-ink-line); font-size: 0.74rem; font-weight: 800;">
+            <i class="ph-bold ph-cards" style="color: var(--nyan-fire);"></i>
+            <span>{{ srs_due_count if srs_due_count > 0 else 10 }} từ/ngày</span>
+          </a>
+        </div>
 
-          <!-- Streak Main Box: Gray when not completed today, Orange when completed today -->
-          {% if streak_stat.is_learned_today %}
-          <!-- State: Đã học hôm nay (Màu cam / Hoàn thành) -->
-          <div class="streak-card-state p-3 rounded-4 mb-3" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 60%, #fee2e2 100%); border: 1.5px solid #fdba74;">
-            <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                   style="width: 52px; height: 52px; background: #ffffff; border: 2px solid #ea580c; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);">
-                <span class="streak-flame-lit d-flex align-items-center justify-content-center">
-                  <i class="ph-fill ph-flame" style="font-size: 2.2rem; color: #ea580c; background: linear-gradient(180deg, #f97316 0%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-                </span>
-              </div>
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-baseline gap-1.5">
-                  <span class="fs-2 fw-800 text-dark lh-1">{{ streak_stat.current_streak }}</span>
-                  <span class="text-muted fw-bold small">ngày streak</span>
-                </div>
-                <div class="d-flex align-items-center gap-1 mt-1">
-                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size: 0.72rem; font-weight: 700;">
-                    ✓ Đã học hôm nay
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div class="mt-2.5 pt-2 border-top border-warning-subtle d-flex justify-content-between align-items-center">
-              <small class="text-secondary fw-semibold" style="font-size: 0.76rem;">Học liên tục để duy trì!</small>
-              <a href="{{ url_for('learning.lessons') }}" class="btn btn-sm btn-outline-warning rounded-pill text-nowrap fw-bold" style="font-size: 0.72rem; border-color: #ea580c; color: #ea580c;">Học thêm bài mới</a>
-            </div>
+        <!-- Progress Bar with Tiny Cat Head Rider! -->
+        <div class="nyan-cat-progress-wrap">
+          <div class="nyan-cat-progress-track">
+            <div class="nyan-cat-progress-fill" style="width: {{ cat_rider_pct }}%;"></div>
           </div>
+          <div class="nyan-cat-progress-rider" style="left: {{ cat_rider_pct }}%;">
+            {{ cat_mini_head(22, '#3f9e6e') }}
+          </div>
+        </div>
 
-          {% else %}
-          <!-- State: Chưa học hôm nay (Toàn bộ màu xám / Inactive) -->
-          <div class="streak-card-state p-3 rounded-4 mb-3" style="background: #f8fafc; border: 1.5px solid #e2e8f0;">
-            <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                   style="width: 52px; height: 52px; background-color: #f1f5f9; border: 1.5px solid #cbd5e1;">
-                <i class="ph-bold ph-flame text-muted" style="font-size: 2.1rem; opacity: 0.5;"></i>
-              </div>
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-baseline gap-1.5">
-                  <span class="fs-2 fw-800 text-dark lh-1">{{ streak_stat.current_streak }}</span>
-                  <span class="text-muted fw-bold small">ngày streak</span>
-                </div>
-                <div class="d-flex align-items-center gap-1 mt-1">
-                  {% if streak_stat.streak_freeze_applied %}
-                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-2 py-0.5" style="font-size: 0.72rem; font-weight: 700;">
-                    🧊 Đã bảo vệ bằng Streak Freeze
-                  </span>
-                  {% elif streak_stat.state == 'broken' %}
-                  <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" style="font-size: 0.72rem; font-weight: 700;">
-                    Chuỗi trước: {{ streak_stat.previous_streak }} ngày
-                  </span>
-                  {% elif streak_stat.state == 'not_started' %}
-                  <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" style="font-size: 0.72rem; font-weight: 700;">
-                    Chưa có chuỗi
-                  </span>
-                  {% else %}
-                  <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" style="font-size: 0.72rem; font-weight: 700;">
-                    Chưa học hôm nay
-                  </span>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-            <div class="mt-2.5 pt-2 border-top border-light d-flex justify-content-between align-items-center">
-              {% if streak_stat.state == 'broken' %}
-              <small class="text-muted fw-semibold" style="font-size: 0.76rem;">Bắt đầu lại chuỗi mới hôm nay!</small>
-              <a href="{{ url_for('learning.lessons') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-bold text-nowrap" style="font-size: 0.76rem;">Bắt đầu lại</a>
-              {% elif streak_stat.state == 'not_started' %}
-              <small class="text-muted fw-semibold" style="font-size: 0.76rem;">Bắt đầu thói quen học mỗi ngày!</small>
-              <a href="{{ url_for('learning.lessons') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-bold text-nowrap" style="font-size: 0.76rem;">Học ngay</a>
+        <!-- Caramel Cat-Ear CTA Banner -->
+        <a href="{{ next_lesson.url if next_lesson else url_for('learning.lessons') }}" class="nyan-cat-ear-cta">
+          <div class="min-w-0">
+            <div class="fw-900 text-truncate" style="font-size: 0.96rem;">
+              {% if next_lesson %}
+                Học bài tiếp: {{ next_lesson.title|truncate(26) }}
               {% else %}
-              <small class="text-muted fw-semibold" style="font-size: 0.76rem;">Hoàn thành 1 bài để giữ chuỗi!</small>
-              <a href="{{ url_for('learning.lessons') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-bold text-nowrap" style="font-size: 0.76rem;">Học ngay</a>
+                Khám phá bài học mới
               {% endif %}
             </div>
+            <div class="small" style="opacity: 0.88; font-size: 0.76rem;">Bắt đầu học ngay hôm nay</div>
           </div>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <span style="opacity: 0.28;">{{ paw_icon(26, '#fffaf0') }}</span>
+            <span class="nyan-cat-ear-arrow"><i class="ph-bold ph-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2x5 Dynamic Pastel Tint Shortcut Tiles -->
+      <div class="nyan-shortcut-grid">
+        <a href="{{ url_for('learning.review_vocabulary') if srs_due_count > 0 else url_for('learning.vocabulary') }}" class="nyan-shortcut-tile tint-card tint-amber">
+          <i class="ph-bold ph-cards" style="color: #c78316;"></i>
+          <span class="text-truncate">{{ 'Ôn ' ~ srs_due_count ~ ' từ' if srs_due_count > 0 else 'Từ vựng' }}</span>
+        </a>
+        <a href="{{ url_for('learning.game_lobby') }}" class="nyan-shortcut-tile tint-card tint-orange">
+          <i class="ph-bold ph-game-controller" style="color: #d96f24;"></i>
+          <span class="text-truncate">Minigame</span>
+        </a>
+        <a href="{{ url_for('learning.quiz_dashboard') }}" class="nyan-shortcut-tile tint-card tint-sky">
+          <i class="ph-bold ph-lightning" style="color: #218596;"></i>
+          <span class="text-truncate">Quiz nhanh</span>
+        </a>
+        <a href="{{ url_for('exams.exam_list') }}" class="nyan-shortcut-tile tint-card tint-coral">
+          <i class="ph-bold ph-certificate" style="color: #d64550;"></i>
+          <span class="text-truncate">Luyện đề</span>
+        </a>
+        <a href="{{ url_for('learning.grammar_overview') }}" class="nyan-shortcut-tile tint-card tint-green">
+          <i class="ph-bold ph-pencil-line" style="color: #2f855a;"></i>
+          <span class="text-truncate">Ngữ pháp</span>
+        </a>
+        <a href="{{ url_for('learning.gamification_hub') }}" class="nyan-shortcut-tile tint-card tint-amber">
+          <i class="ph-bold ph-trophy" style="color: #c78316;"></i>
+          <span class="text-truncate">Xếp hạng</span>
+        </a>
+        <a href="/listening" class="nyan-shortcut-tile tint-card tint-sky">
+          <i class="ph-bold ph-headphones" style="color: #218596;"></i>
+          <span class="text-truncate">Nghe</span>
+        </a>
+        <a href="/speaking" class="nyan-shortcut-tile tint-card tint-orange">
+          <i class="ph-bold ph-microphone" style="color: #d96f24;"></i>
+          <span class="text-truncate">Nói</span>
+        </a>
+        <a href="/reading" class="nyan-shortcut-tile tint-card tint-green">
+          <i class="ph-bold ph-book-open" style="color: #2f855a;"></i>
+          <span class="text-truncate">Đọc</span>
+        </a>
+        <a href="/writing" class="nyan-shortcut-tile tint-card tint-coral">
+          <i class="ph-bold ph-pen-nib" style="color: #d64550;"></i>
+          <span class="text-truncate">Viết</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 3: COBALT BLUE "CHUỖI NGÀY HỌC." WITH MARSHMALLOW CAT & SWAYING CLOTHESLINE! -->
+    <div class="nyan-bento-card nyan-bento-streak {% if streak_stat.is_learned_today %}streak-active{% else %}streak-inactive{% endif %}" style="--bento-i: 2;">
+      <div class="d-flex justify-content-between align-items-center gap-2">
+        <div class="nyan-bento-title mb-0">Chuỗi ngày học.</div>
+        <div class="d-flex align-items-center gap-1.5 small" style="font-size: 0.72rem; opacity: 0.9;">
+          {% if (current_user.streak_freeze_count or 0) > 0 %}
+          <a href="{{ url_for('learning.gamification_hub', tab='challenges') }}" class="badge rounded-pill px-2 py-1 text-decoration-none" style="background: rgba(255,255,255,0.2); color: #ffffff;" title="Số lượt Đóng Băng Chuỗi">
+            🧊 {{ current_user.streak_freeze_count }}
+          </a>
           {% endif %}
+          <span>Ít</span>
+          <span style="width: 10px; height: 12px; border-radius: 3px; background: rgba(255,255,255,0.35); display: inline-block;"></span>
+          <span style="width: 10px; height: 12px; border-radius: 3px; background: #f7cb57; display: inline-block;"></span>
+          <span style="width: 10px; height: 12px; border-radius: 3px; background: #f97316; display: inline-block;"></span>
+          <span>Nhiều</span>
+        </div>
+      </div>
 
-          <!-- Weekly Streak Dots: Inactive (gray) before today's completion, Orange once completed -->
-          <div class="d-flex justify-content-between align-items-center pt-2 pb-2">
-            {% for day, active, is_today in week_days %}
-            <div class="d-flex flex-column align-items-center gap-1">
-              <span class="{% if is_today and active %}fw-bold text-dark{% else %}text-muted{% endif %}" style="font-size: 0.72rem; font-weight: {% if is_today %}700{% else %}600{% endif %};">
-                {{ day }}
-              </span>
-              <div class="rounded-circle d-flex align-items-center justify-content-center"
-                style="width: 22px; height: 22px;
-                {% if active %}
-                  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
-                {% elif is_today %}
-                  background-color: #f1f5f9; border: 1.5px dashed #94a3b8; color: #94a3b8;
-                {% else %}
-                  background-color: #e2e8f0; color: #94a3b8;
-                {% endif %};
-                font-size: 0.68rem; font-weight: bold;">
-                {% if active %}✓{% endif %}
-              </div>
-            </div>
-            {% endfor %}
+      <!-- Center: Tilted Marshmallow Cat Face + Speech Bubble -->
+      <div class="d-flex align-items-center justify-content-between gap-2 my-auto py-2">
+        <div class="nyan-marshmallow-cat" style="width: 142px; flex-shrink: 0;" title="Kỷ lục: {{ streak_stat.longest_streak }} ngày">
+          {{ cat_streak_face(streak_stat.current_streak, streak_stat.is_learned_today) }}
+        </div>
+        <div class="flex-grow-1">
+          <div class="nyan-streak-bubble mb-2">
+            {% if streak_stat.is_learned_today %}
+              Học liên tục để duy trì! ✨
+            {% elif streak_stat.state == 'broken' %}
+              Bắt đầu lại chuỗi mới hôm nay!
+            {% else %}
+              Hoàn thành 1 bài để giữ chuỗi!
+            {% endif %}
+          </div>
+          <div class="fw-900" style="font-size: 0.95rem;">ngày liên tiếp</div>
+          <div class="small" style="opacity: 0.85; font-size: 0.78rem;">Kỷ lục {{ streak_stat.longest_streak }} ngày</div>
+          <div class="mt-1.5 d-flex align-items-center gap-1.5 flex-wrap">
+            {% if streak_stat.is_learned_today %}
+            <span class="badge rounded-pill px-2.5 py-1 d-inline-flex align-items-center gap-1" style="background: rgba(255,255,255,0.22); color: #ffffff; font-size: 0.72rem;">
+              <i class="ph-fill ph-flame streak-flame-lit" style="color: #fde047;"></i>
+              <span>✓ Đã học hôm nay</span>
+            </span>
+            {% else %}
+            <span class="badge rounded-pill px-2.5 py-1 d-inline-flex align-items-center gap-1" style="background: rgba(255,255,255,0.18); color: #eef5ff; font-size: 0.72rem;">
+              <i class="ph-bold ph-flame text-muted" style="color: #dbeafe !important;"></i>
+              <span>Chưa học hôm nay</span>
+            </span>
+            {% endif %}
           </div>
         </div>
+      </div>
 
-        <!-- 4 Key Metrics 2x2 Grid -->
-        <div class="pt-3 border-top border-light">
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="p-3 rounded-4 text-center" style="background-color: var(--bg-surface-subtle);">
-                <div class="fw-800 text-primary mb-0" style="font-size: 1.35rem;">{{ learned }}</div>
-                <small class="text-muted" style="font-size: 0.74rem; font-weight: 600;">Từ vựng đã học</small>
-              </div>
+      <!-- Curved Clothesline with 7 Swaying Cat Flags! -->
+      <div class="nyan-clothesline-wrap">
+        <svg class="nyan-clothesline-rope" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 4 4 Q 160 22 316 4" stroke="rgba(255,250,240,0.55)" stroke-width="1.6" fill="none"/>
+        </svg>
+        <div class="nyan-clothesline-days">
+          {% for day, active, is_today in week_days %}
+          <div class="cat-flag-sway" style="--flag-i: {{ loop.index0 }};" title="{{ day }}: {{ 'Đã hoàn thành' if active else ('Hôm nay' if is_today else 'Chưa học') }}">
+            {% if is_today and not active %}
+            <div class="rounded-circle d-flex align-items-center justify-content-center mt-1" style="width: 30px; height: 30px; border: 1.8px dashed rgba(255,250,240,0.85); background: rgba(255,250,240,0.14);">
+              <i class="ph-fill ph-cat" style="font-size: 0.9rem; color: #fffaf0;"></i>
             </div>
-            <div class="col-6">
-              <div class="p-3 rounded-4 text-center" style="background-color: var(--bg-surface-subtle);">
-                <div class="fw-800 text-primary mb-0" style="font-size: 1.35rem;">{{ completed }}</div>
-                <small class="text-muted" style="font-size: 0.74rem; font-weight: 600;">Bài học xong</small>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="p-3 rounded-3 text-center" style="background-color: var(--bg-surface-subtle);">
-                <div class="fw-800 text-info mb-0" style="font-size: 1.35rem;">{{ attempts }}</div>
-                <small class="text-muted" style="font-size: 0.74rem; font-weight: 600;">Quiz đã làm</small>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="p-3 rounded-3 text-center" style="background-color: var(--bg-surface-subtle);">
-                <div class="fw-800 text-warning mb-0" style="font-size: 1.35rem;">{{ average }}%</div>
-                <small class="text-muted" style="font-size: 0.74rem; font-weight: 600;">Điểm trung bình</small>
-              </div>
-            </div>
+            <span class="fw-800 mt-1" style="font-size: 0.68rem; color: #fffaf0;">{{ day }}</span>
+            {% else %}
+            <svg width="32" height="36" viewBox="0 0 34 38" fill="none" aria-hidden="true">
+              <!-- Clothespin -->
+              <rect x="15" y="0" width="4" height="7" rx="1.5" fill="#fffaf0" opacity="0.85"/>
+              <!-- Cat-Ear Hanging Flag -->
+              <path d="M5 10L7 4L13 8H21L27 4L29 10V31C29 33.5 27 35 24.5 35H9.5C7 35 5 33.5 5 31V10Z"
+                    fill="{{ '#f7cb57' if active else 'rgba(255,250,240,0.22)' }}"/>
+              <text x="17" y="25" text-anchor="middle" fill="{{ '#2b3318' if active else '#ffffff' }}" font-family="Nunito, sans-serif" font-weight="900" font-size="10.5">{{ day }}</text>
+            </svg>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: FOREST GREEN "HÔM NAY." WITH ANIMATED CAT MEASURING MUG! -->
+    <div class="nyan-bento-card nyan-bento-today" style="--bento-i: 3;">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <div class="nyan-bento-title mb-0">Hôm nay.</div>
+          <div class="small" style="opacity: 0.88; font-size: 0.78rem;">
+            {% if today_time_spent_minutes >= daily_min_target %}
+              Tuyệt vời! Bạn đã đủ mục tiêu hôm nay 🎉
+            {% else %}
+              Còn {{ daily_min_target - today_time_spent_minutes }} phút là đủ
+            {% endif %}
+          </div>
+        </div>
+        <a href="{{ next_lesson.url if next_lesson else url_for('learning.lessons') }}" class="btn btn-primary btn-sm px-3 py-1.5 fw-800 text-nowrap">
+          Học ngay →
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 mt-2">
+        <div class="nyan-cat-mug-wrap flex-shrink-0" style="width: 96px;" title="Đã học {{ today_mug_pct }}% mục tiêu hôm nay">
+          {{ cat_mug(today_mug_pct) }}
+        </div>
+        <div>
+          <div class="fw-900 lh-1 mb-1" style="font-size: 1.55rem;">
+            {{ today_time_spent_minutes }}<span style="font-size: 0.95rem; opacity: 0.82;">/{{ daily_min_target }} phút</span>
+          </div>
+          <div class="small" style="opacity: 0.85; font-size: 0.78rem;">
+            {% if today_time_spent_minutes == 0 %}
+              Cốc đang chờ phút đầu tiên 🐾
+            {% elif today_time_spent_minutes < daily_min_target %}
+              Nước đang dâng lên rồi, cố lên nha!
+            {% else %}
+              Cốc đầy ắp rồi! Giữ phong độ nhé ✨
+            {% endif %}
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- DAILY MOTIVATION QUOTE -->
-  <div class="card-modern p-3.5 mb-4" style="background-color: #ffffff;">
-    <div class="d-flex align-items-center gap-3">
-      <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-           style="width: 42px; height: 42px; background-color: var(--primary-subtle); color: var(--primary); font-size: 1.3rem;">
-        💡
+    <!-- CARD 5: DYNAMIC TIME-OF-DAY SKY "NHỊP HỌC & ĐỘNG LỰC" (SPANS 2 COLUMNS!) -->
+    <div id="nyanRhythmCard" class="nyan-bento-card nyan-bento-rhythm" style="--bento-i: 4;">
+      <!-- Floating mini sky clouds -->
+      <svg class="position-absolute" style="top: 14px; left: 56%; width: 42px; opacity: 0.55; animation: nyan-cloud-drift 10s infinite; pointer-events: none;" viewBox="0 0 80 42" fill="none" aria-hidden="true"><path d="M16 36H64C71 36 76 31 76 24C76 18 71 13 65 13C63 6 56 2 48 2C39 2 31 7 29 15C21 15 14 20 14 28C14 33 15 36 16 36Z" fill="#ffffff"/></svg>
+      <svg class="position-absolute" style="top: 28px; right: 16%; width: 32px; opacity: 0.42; animation: nyan-cloud-drift 13s infinite -4s; pointer-events: none;" viewBox="0 0 80 42" fill="none" aria-hidden="true"><path d="M16 36H64C71 36 76 31 76 24C76 18 71 13 65 13C63 6 56 2 48 2C39 2 31 7 29 15C21 15 14 20 14 28C14 33 15 36 16 36Z" fill="#ffffff"/></svg>
+
+      <div class="position-relative" style="z-index: 2;">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <div>
+            <div class="fw-900" style="font-size: 1.05rem;">"{{ daily_quote.en }}"</div>
+            <div class="small" style="opacity: 0.86; font-size: 0.8rem;">
+              {{ daily_quote.vi }} — <span class="fw-800">{{ daily_quote.author }}</span>
+            </div>
+          </div>
+          <span class="badge rounded-pill px-2.5 py-1 flex-shrink-0" style="background: rgba(255,255,255,0.2); font-size: 0.72rem;">
+            ✨ Nhịp học hôm nay
+          </span>
+        </div>
       </div>
-      <div class="flex-grow-1">
-        <div class="fw-bold text-dark mb-0.5" style="font-size: 0.92rem;">"{{ daily_quote.en }}"</div>
-        <div class="text-muted small" style="font-size: 0.8rem;">
-          {{ daily_quote.vi }} — <span class="fw-semibold text-secondary">{{ daily_quote.author }}</span>
+
+      <!-- 4 Key Metrics Glass-Pill Grid -->
+      <div class="row g-2.5 position-relative mt-2" style="z-index: 2;">
+        <div class="col-6 col-sm-3">
+          <div class="nyan-rhythm-stat">
+            <div class="fw-900 lh-1 mb-0.5" style="font-size: 1.35rem;">{{ learned }}</div>
+            <small style="opacity: 0.86; font-size: 0.72rem;">Từ vựng đã học</small>
+          </div>
+        </div>
+        <div class="col-6 col-sm-3">
+          <div class="nyan-rhythm-stat">
+            <div class="fw-900 lh-1 mb-0.5" style="font-size: 1.35rem;">{{ completed }}</div>
+            <small style="opacity: 0.86; font-size: 0.72rem;">Bài học xong</small>
+          </div>
+        </div>
+        <div class="col-6 col-sm-3">
+          <div class="nyan-rhythm-stat">
+            <div class="fw-900 lh-1 mb-0.5" style="font-size: 1.35rem;">{{ attempts }}</div>
+            <small style="opacity: 0.86; font-size: 0.72rem;">Quiz đã làm</small>
+          </div>
+        </div>
+        <div class="col-6 col-sm-3">
+          <div class="nyan-rhythm-stat">
+            <div class="fw-900 lh-1 mb-0.5" style="font-size: 1.35rem;">{{ average }}%</div>
+            <small style="opacity: 0.86; font-size: 0.72rem;">Điểm trung bình</small>
+          </div>
         </div>
       </div>
     </div>
+
   </div>
+  <!-- END COZY 5-CARD BENTO GRID -->
 
   <!-- SECTION: TODAY'S SCHEDULE & SKILLS PROGRESS -->
   <div class="row g-4 align-items-stretch mb-4">
@@ -1011,11 +1107,11 @@
     border-radius: 2px;
     display: inline-block;
   }
-  .lvl-0 { background-color: #e2e8f0 !important; }
-  .lvl-1 { background-color: #bbf7d0 !important; }
-  .lvl-2 { background-color: #4ade80 !important; }
-  .lvl-3 { background-color: #22c55e !important; }
-  .lvl-4 { background-color: #15803d !important; }
+  .lvl-0 { background-color: var(--nyan-paper-deep) !important; }
+  .lvl-1 { background-color: #d8ecc4 !important; }
+  .lvl-2 { background-color: #9ed47a !important; }
+  .lvl-3 { background-color: #63a44a !important; }
+  .lvl-4 { background-color: #4a5a27 !important; }
 
   .transition-hover {
     transition: transform 0.2s, box-shadow 0.2s;

@@ -1,6 +1,7 @@
-<!-- Floating Support Button (FAB) -->
-<button type="button" class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center em-support-fab" id="supportFab" data-bs-toggle="modal" data-bs-target="#supportModal" title="Trung tâm Trợ giúp & Live Chat" aria-label="Trung tâm Trợ giúp và Live Chat">
-  <i class="bi bi-chat-dots-fill fs-4"></i>
+{% from "partials/_nyan_cats.html" import cat_pocket_widget %}
+<!-- Draggable Floating Pocket Cat Widget (Support, Live Chat & Companion) -->
+<button type="button" class="em-support-fab nyan-pocket-cat d-flex align-items-center justify-content-center" id="supportFab" data-bs-toggle="modal" data-bs-target="#supportModal" title="Mèo Mate · Kéo để dời chỗ, bấm để mở Trợ giúp & Live Chat" aria-label="Mèo Mate: Trung tâm Trợ giúp và Live Chat">
+  {{ cat_pocket_widget() }}
 </button>
 
 <!-- User Support & Live Chat Modal -->

@@ -8,7 +8,7 @@
   <title>{% block title %}EnglishMate{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
@@ -16,7 +16,8 @@
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=2.2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=2.3">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/nyan_theme.css') }}?v=1.1">
   <script>
     (function() {
       try {
@@ -26,7 +27,7 @@
           document.documentElement.setAttribute('data-bs-theme', 'dark');
         }
         var sc = localStorage.getItem('em_scheme');
-        if (sc) document.documentElement.setAttribute('data-scheme', sc);
+        if (sc && sc !== 'warm' && sc !== 'emerald') document.documentElement.setAttribute('data-scheme', sc);
         var fn = localStorage.getItem('em_font');
         if (fn) document.documentElement.setAttribute('data-font', fn);
         var fs = localStorage.getItem('em_font_scale');
@@ -64,237 +65,268 @@
   </div>
   {% endif %}
 
+  {% from "partials/_nyan_cats.html" import cat_logo, cat_mini_head, cat_peeking %}
   {% if current_user.is_authenticated %}
-    <!-- Layout for authenticated users: Full-width Top header + Content area with sidebar below -->
-    <div class="d-flex flex-column min-vh-100">
-      
-      <!-- Unified Top Header for logged-in users -->
-      <header class="app-topbar d-flex justify-content-between align-items-center bg-white px-4 py-2 border-bottom">
-        <div class="d-flex align-items-center gap-2">
-          <!-- Mobile Sidebar Toggle (visible on mobile only) -->
-          <button class="btn btn-light border p-1.5 d-md-none me-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" title="Mở menu">
-            <i class="ph-bold ph-list fs-5"></i>
-          </button>
-          
-          <!-- Logo Brand Text (Keep Original Name EnglishMate with Green accent) -->
-          <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="{{ url_for('admin.dashboard') if current_user.is_authenticated and current_user.is_admin else url_for('main.dashboard') }}">
-            <span class="brand-mark">E</span><span>English<span class="brand-accent">Mate</span></span>
-          </a>
+    <!-- Layout for authenticated users: Full-height Rich Olive Sidebar + Slim Cream Topbar + Main Canvas -->
+    <div class="nyan-app-frame d-flex min-vh-100">
+      <!-- Desktop Full-Height Collapsible Sidebar -->
+      <aside class="app-sidebar d-none d-md-flex flex-column justify-content-between flex-shrink-0" style="height: 100vh; position: sticky; top: 0;" title="Nhấp vào khoảng trống để thu gọn / mở rộng thanh bên">
+        <script>
+          try {
+            if (localStorage.getItem('sidebar_collapsed') === 'true') {
+              document.currentScript.parentElement.classList.add('collapsed');
+            }
+          } catch (e) {}
+        </script>
+        {% with sidebar_prefix="desktop" %}
+        {% include "_sidebar.html" %}
+        {% endwith %}
+      </aside>
 
-          <!-- Global Quick Search / Command Palette (Ctrl + K) Button -->
-          <button type="button" class="btn btn-light bg-light-subtle border d-none d-sm-inline-flex align-items-center gap-2 text-muted px-3 py-1.5 rounded-pill ms-2 shadow-2xs hover-border-primary" data-bs-toggle="modal" data-bs-target="#commandPaletteModal" style="font-size: 0.8rem; cursor: pointer;" title="Tìm nhanh bài học, từ vựng (Ctrl + K)">
-            <i class="ph ph-magnifying-glass text-primary"></i>
-            <span>Tìm kiếm...</span>
-            <kbd class="bg-white text-muted border px-1.5 py-0.5 rounded shadow-2xs font-monospace ms-1" style="font-size: 0.68rem;">Ctrl K</kbd>
-          </button>
-        </div>
-
-        <!-- Right Controls: Streak, Level, Notifications, Pro Upgrade -->
-        <div class="d-flex align-items-center gap-2">
-          <!-- Mobile Quick Search Icon -->
-          <button type="button" class="topbar-icon-btn d-sm-none" data-bs-toggle="modal" data-bs-target="#commandPaletteModal" title="Tìm kiếm">
-            <i class="ph ph-magnifying-glass" style="font-size: 1.1rem;"></i>
-          </button>
-          {% if not current_user.is_admin %}
-          <!-- 1. Level pill (Students only) -->
-          <a href="{{ url_for('learning.gamification_hub') }}" class="topbar-pill topbar-pill--level text-decoration-none" title="Cấp độ {{ current_user.get_level() }} ({{ current_user.xp }} XP)">
-            <i class="ph ph-medal topbar-pill-icon"></i>
-            <span class="topbar-pill-value">Lv.<strong>{{ current_user.get_level() }}</strong></span>
-          </a>
-
-          <!-- 2. Streak badge (Students only) -->
-          {% set streak_stat = current_user.get_streak_status() %}
-          <div class="topbar-pill {% if streak_stat.is_learned_today %}streak-active{% else %}streak-inactive{% endif %}"
-               title="{{ streak_stat.status_badge }}: {{ streak_stat.status_message }} (Kỷ lục: {{ streak_stat.longest_streak }} ngày)">
-            <i class="{% if streak_stat.is_learned_today %}ph-fill ph-flame streak-flame-lit{% else %}ph ph-flame{% endif %} topbar-pill-icon"></i>
-            <span class="topbar-pill-value">{{ streak_stat.current_streak }}</span>
-          </div>
-          {% endif %}
-
-          <!-- Quick Theme Toggle & Theme Settings Buttons -->
-          <button type="button" class="topbar-icon-btn" data-theme-toggle title="Chuyển đổi Chế độ Sáng / Tối (Phím T)" aria-label="Chuyển đổi giao diện sáng tối">
-            <i class="ph-bold ph-moon"></i>
-          </button>
-          <button type="button" class="topbar-icon-btn d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#themeModal" title="Tùy biến bảng màu & Trợ năng" aria-label="Tùy biến giao diện">
-            <i class="ph-bold ph-palette"></i>
-          </button>
-
-          <!-- Notification bell -->
-          <div class="dropdown">
-            <button class="topbar-icon-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="{{ 'Thông báo Quản trị' if current_user.is_admin else 'Thông báo học tập' }}">
-              <i class="ph ph-bell" style="font-size: 1.1rem;"></i>
-              {% if (current_user.is_admin and admin_notif_data and admin_notif_data.locked_users > 0) or not current_user.is_admin %}
-              <span class="position-absolute rounded-circle bg-danger" style="width: 8px; height: 8px; top: 6px; right: 6px;"></span>
-              {% endif %}
-            </button>
-            <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow border-0 rounded-4 p-0 overflow-hidden" aria-labelledby="notifDropdown" style="min-width: 340px;">
-              {% if current_user.is_admin %}
-              <!-- ADMIN NOTIFICATIONS -->
-              <div class="notif-header d-flex justify-content-between align-items-center px-3 py-3 bg-light border-bottom">
-                <span class="fw-bold text-dark" style="font-size:0.88rem;">Thông báo Quản trị</span>
-                <span class="badge bg-success-subtle text-success rounded-pill small d-inline-flex align-items-center gap-1.5 font-semibold">
-                  <span class="rounded-circle bg-success" style="width: 6px; height: 6px;"></span>
-                  <span>Hệ thống sẵn sàng</span>
-                </span>
-              </div>
-              <div class="notif-body p-2.5">
-                <!-- 1. Security & Users Alert -->
-                <a href="{{ url_for('admin.users') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2">
-                  <div class="rounded-circle {% if admin_notif_data and admin_notif_data.locked_users > 0 %}bg-danger-subtle text-danger{% else %}bg-success-subtle text-success{% endif %} d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
-                    <i class="ph-bold {% if admin_notif_data and admin_notif_data.locked_users > 0 %}ph-shield-warning{% else %}ph-shield-check{% endif %}"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <span class="fw-bold text-dark small d-block mb-0.5">An toàn tài khoản & Học viên</span>
-                    {% if admin_notif_data and admin_notif_data.locked_users > 0 %}
-                    <span class="text-danger small fw-semibold" style="font-size: 0.76rem;">Có {{ admin_notif_data.locked_users }} tài khoản đang bị khóa/cảnh báo.</span>
-                    {% else %}
-                    <span class="text-muted small" style="font-size: 0.76rem;">Tất cả tài khoản học viên hoạt động an toàn.</span>
-                    {% endif %}
-                  </div>
-                </a>
-
-                <!-- 2. Exam & Submissions Alert -->
-                <a href="{{ url_for('admin.exams_list') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2">
-                  <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
-                    <i class="ph-bold ph-certificate"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <span class="fw-bold text-dark small d-block mb-0.5">Lượt thi & Đánh giá</span>
-                    <span class="text-muted small" style="font-size: 0.76rem;">Đã ghi nhận {{ admin_notif_data.total_attempts if admin_notif_data else 0 }} lượt nộp bài thi TOEIC & Quiz.</span>
-                  </div>
-                </a>
-
-                <!-- 3. Audit Log Activity -->
-                <a href="{{ url_for('admin.audit_logs') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all">
-                  <div class="rounded-circle bg-purple-subtle text-purple d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
-                    <i class="ph-bold ph-clock-counter-clockwise"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <span class="fw-bold text-dark small d-block mb-0.5">Nhật ký Hệ thống (Audit)</span>
-                    <span class="text-muted small text-truncate d-block" style="font-size: 0.76rem; max-width: 220px;">
-                      {{ admin_notif_data.latest_audit.details if admin_notif_data and admin_notif_data.latest_audit else 'Ghi nhận đầy đủ lịch sử quản trị.' }}
-                    </span>
-                  </div>
-                </a>
-              </div>
-              <div class="notif-footer border-top py-2.5 px-3 bg-light text-center">
-                <a href="{{ url_for('admin.audit_logs') }}" class="text-primary small fw-semibold text-decoration-none">Xem toàn bộ Nhật ký Audit Log →</a>
-              </div>
-
-              {% else %}
-              <!-- STUDENT NOTIFICATIONS (ORIGINAL) -->
-              <div class="notif-header d-flex justify-content-between align-items-center px-3 py-3 bg-light border-bottom">
-                <span class="fw-bold text-dark" style="font-size:0.88rem;">Thông báo học tập</span>
-                <span class="badge bg-primary-subtle text-primary rounded-pill small">Hôm nay</span>
-              </div>
-              <div class="notif-body p-2.5">
-                {% if daily_goal_stat and not daily_goal_stat.is_completed %}
-                <!-- DAILY GOAL REMINDER NOTIFICATION ITEM -->
-                <a href="{{ url_for('learning.lessons') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2" style="background-color: #fff7ed; border: 1px solid #fed7aa;">
-                  <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
-                    <i class="ph-bold ph-alarm"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <div class="d-flex align-items-center justify-content-between">
-                      <span class="fw-bold text-dark small d-block mb-0.5">Nhắc nhở Mục tiêu ngày</span>
-                      <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">Trước 24:00</span>
-                    </div>
-                    <span class="text-danger-emphasis small d-block mb-1" style="font-size: 0.75rem;">
-                      Còn thiếu <strong>{{ daily_goal_stat.remaining_xp }} XP</strong> để mở rương +50 XP & giữ chuỗi {{ daily_goal_stat.streak }} ngày streak!
-                    </span>
-                    <div class="progress rounded-pill" style="height: 5px; background-color: #ffedd5;">
-                      {% set goal_pct = [100, ((daily_goal_stat.progress_xp / daily_goal_stat.target_xp) * 100)|int]|min if daily_goal_stat.target_xp > 0 else 0 %}
-                      <div class="progress-bar bg-warning rounded-pill" style="width: {{ goal_pct }}%;"></div>
-                    </div>
-                  </div>
-                </a>
-                {% endif %}
-                <a href="{{ url_for('learning.vocabulary') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2">
-                  <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
-                    <i class="ph-bold ph-alarm"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <span class="fw-bold text-dark small d-block mb-0.5">Ôn tập từ vựng SRS</span>
-                    <span class="text-muted small" style="font-size: 0.75rem;">Ôn lại các từ đến hạn để ghi nhớ lâu hơn.</span>
-                  </div>
-                </a>
-                <a href="{{ url_for('learning.lessons') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all">
-                  <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
-                    <i class="ph-bold ph-flame"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <span class="fw-bold text-dark small d-block mb-0.5">Duy trì Streak</span>
-                    <span class="text-muted small" style="font-size: 0.75rem;">Hoàn thành ít nhất 1 bài học hôm nay!</span>
-                  </div>
-                </a>
-              </div>
-              <div class="notif-footer border-top py-2.5 px-3 bg-light text-center">
-                <a href="{{ url_for('learning.gamification_hub') }}" class="text-primary small fw-semibold text-decoration-none">Xem nhiệm vụ & xếp hạng →</a>
-              </div>
-              {% endif %}
-            </div>
-          </div>
-
-          {% if not current_user.is_admin %}
-          <!-- Pro Upgrade button (Students only) -->
-          <button type="button" class="btn-upgrade-pro border-0 text-decoration-none cursor-pointer" data-bs-toggle="modal" data-bs-target="#proModal" title="Xem thông tin gói PRO">
-            <i class="ph ph-crown" style="font-size: 0.9rem;"></i>
-            <span>NÂNG CẤP PRO</span>
-          </button>
-          {% endif %}
-        </div>
-
-      </header>
-
-      <!-- Main body split container (Sidebar on left, Content on right) -->
-      <div class="d-flex flex-grow-1 overflow-hidden" style="height: calc(100vh - 60px);">
-        <!-- Desktop Sidebar -->
-        <aside class="app-sidebar d-none d-md-flex flex-column justify-content-between flex-shrink-0" style="height: 100%; border-right: 1px solid var(--line);" title="Nhấp vào khoảng trống để thu gọn / mở rộng thanh bên">
-          <script>
-            try {
-              if (localStorage.getItem('sidebar_collapsed') === 'true') {
-                document.currentScript.parentElement.classList.add('collapsed');
-              }
-            } catch (e) {}
-          </script>
-          {% with sidebar_prefix="desktop" %}
+      <!-- Offcanvas Mobile Sidebar -->
+      <div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="mobileSidebar" style="width: 260px;">
+        <div class="offcanvas-body d-flex flex-column justify-content-between p-0 h-100">
+          {% with sidebar_prefix="mobile" %}
           {% include "_sidebar.html" %}
           {% endwith %}
-        </aside>
-
-        <!-- Offcanvas Mobile Sidebar -->
-        <div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="mobileSidebar" style="width: 260px;">
-          <div class="offcanvas-body d-flex flex-column justify-content-between p-0 h-100">
-            {% with sidebar_prefix="mobile" %}
-            {% include "_sidebar.html" %}
-            {% endwith %}
-          </div>
         </div>
+      </div>
+
+      <!-- Right Side Column: Topbar + Main Content Wrapper -->
+      <div class="flex-grow-1 d-flex flex-column min-w-0 nyan-main-shell">
+        <!-- Unified Slim Cream Top Header -->
+        <header class="app-topbar d-flex justify-content-between align-items-center gap-2 sticky-top">
+          <div class="d-flex align-items-center gap-2.5 min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button class="topbar-icon-btn d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" title="Mở menu">
+              <i class="ph-bold ph-list fs-5"></i>
+            </button>
+
+            <!-- Italic Warm Honey Page Title / Friendly Greeting -->
+            <span class="nyan-topbar-title text-truncate">
+              {% block topbar_title %}
+                {% if request.path == url_for('main.dashboard') %}
+                  Chào {{ current_user.full_name or current_user.username }} ✨
+                {% elif request.path.startswith('/vocabulary') or request.path.startswith('/flashcard') %}
+                  Từ vựng.
+                {% elif request.path.startswith('/games') %}
+                  Minigame.
+                {% elif request.path.startswith('/grammar') %}
+                  Ngữ pháp.
+                {% elif request.path.startswith('/lessons') or request.path.startswith('/listening') or request.path.startswith('/reading') or request.path.startswith('/speaking') or request.path.startswith('/writing') %}
+                  Bài học.
+                {% elif request.path.startswith('/exam') or request.path.startswith('/toeic') %}
+                  Luyện thi.
+                {% elif request.path.startswith('/quiz') %}
+                  Quiz ôn tập.
+                {% elif request.path.startswith('/gamification') %}
+                  Xếp hạng &amp; Thưởng.
+                {% elif request.path.startswith('/progress') %}
+                  Tiến độ.
+                {% elif request.path.startswith('/admin') %}
+                  Quản trị hệ thống.
+                {% else %}
+                  EnglishMate.
+                {% endif %}
+              {% endblock %}
+            </span>
+
+            <!-- Global Quick Search / Command Palette (Ctrl + K) Button -->
+            <button type="button" class="btn btn-nyan-white d-none d-lg-inline-flex align-items-center gap-2 text-muted px-3 py-1.5 rounded-pill ms-2" data-bs-toggle="modal" data-bs-target="#commandPaletteModal" style="font-size: 0.78rem; height: 34px; cursor: pointer;" title="Tìm nhanh bài học, từ vựng (Ctrl + K)">
+              <i class="ph-bold ph-magnifying-glass" style="color: var(--nyan-fire);"></i>
+              <span>Tìm kiếm...</span>
+              <kbd class="border px-1.5 py-0.5 rounded font-monospace ms-1" style="font-size: 0.66rem; background: var(--nyan-paper-grid); color: var(--nyan-text-subtle);">Ctrl K</kbd>
+            </button>
+          </div>
+
+          <!-- Right Controls: Confetti Rewards, Streak, Bell, Theme, Random Palette Cat, User Pill -->
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <button type="button" class="topbar-icon-btn d-lg-none" data-bs-toggle="modal" data-bs-target="#commandPaletteModal" title="Tìm kiếm">
+              <i class="ph-bold ph-magnifying-glass"></i>
+            </button>
+
+            {% if not current_user.is_admin %}
+            <!-- Confetti Polka-Dot Gamification Pill (like Nyan "Mời bạn") -->
+            <a href="{{ url_for('learning.gamification_hub') }}" class="nyan-confetti-btn d-none d-sm-inline-flex" title="Cấp độ {{ current_user.get_level() }} ({{ current_user.xp }} XP) · Xem thưởng & xếp hạng">
+              {{ cat_mini_head(22, '#8e8e8e') }}
+              <span>Lv.<strong>{{ current_user.get_level() }}</strong></span>
+            </a>
+
+            <!-- Streak badge (Students only - preserves streak-active/inactive & streak-flame-lit for tests!) -->
+            {% set streak_stat = current_user.get_streak_status() %}
+            <div class="topbar-pill {% if streak_stat.is_learned_today %}streak-active{% else %}streak-inactive{% endif %}"
+                 title="{{ streak_stat.status_badge }}: {{ streak_stat.status_message }} (Kỷ lục: {{ streak_stat.longest_streak }} ngày)">
+              <i class="{% if streak_stat.is_learned_today %}ph-fill ph-flame streak-flame-lit{% else %}ph ph-flame{% endif %} topbar-pill-icon"></i>
+              <span class="topbar-pill-value">{{ streak_stat.current_streak }}</span>
+            </div>
+            {% endif %}
+
+            <!-- Notification bell -->
+            <div class="dropdown">
+              <button class="topbar-icon-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="{{ 'Thông báo Quản trị' if current_user.is_admin else 'Thông báo học tập' }}">
+                <i class="ph-bold ph-bell" style="font-size: 1.08rem;"></i>
+                {% if (current_user.is_admin and admin_notif_data and admin_notif_data.locked_users > 0) or not current_user.is_admin %}
+                <span class="position-absolute rounded-circle" style="width: 8px; height: 8px; top: 5px; right: 5px; background: var(--nyan-badge);"></span>
+                {% endif %}
+              </button>
+              <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow border-0 rounded-4 p-0 overflow-hidden" aria-labelledby="notifDropdown" style="min-width: 340px;">
+                {% if current_user.is_admin %}
+                <!-- ADMIN NOTIFICATIONS -->
+                <div class="notif-header d-flex justify-content-between align-items-center px-3 py-3 bg-light border-bottom">
+                  <span class="fw-bold text-dark" style="font-size:0.88rem;">Thông báo Quản trị</span>
+                  <span class="badge bg-success-subtle text-success rounded-pill small d-inline-flex align-items-center gap-1.5 font-semibold">
+                    <span class="rounded-circle bg-success" style="width: 6px; height: 6px;"></span>
+                    <span>Hệ thống sẵn sàng</span>
+                  </span>
+                </div>
+                <div class="notif-body p-2.5">
+                  <a href="{{ url_for('admin.users') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2">
+                    <div class="rounded-circle {% if admin_notif_data and admin_notif_data.locked_users > 0 %}bg-danger-subtle text-danger{% else %}bg-success-subtle text-success{% endif %} d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                      <i class="ph-bold {% if admin_notif_data and admin_notif_data.locked_users > 0 %}ph-shield-warning{% else %}ph-shield-check{% endif %}"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold text-dark small d-block mb-0.5">An toàn tài khoản &amp; Học viên</span>
+                      {% if admin_notif_data and admin_notif_data.locked_users > 0 %}
+                      <span class="text-danger small fw-semibold" style="font-size: 0.76rem;">Có {{ admin_notif_data.locked_users }} tài khoản đang bị khóa/cảnh báo.</span>
+                      {% else %}
+                      <span class="text-muted small" style="font-size: 0.76rem;">Tất cả tài khoản học viên hoạt động an toàn.</span>
+                      {% endif %}
+                    </div>
+                  </a>
+                  <a href="{{ url_for('admin.exams_list') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2">
+                    <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                      <i class="ph-bold ph-certificate"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold text-dark small d-block mb-0.5">Lượt thi &amp; Đánh giá</span>
+                      <span class="text-muted small" style="font-size: 0.76rem;">Đã ghi nhận {{ admin_notif_data.total_attempts if admin_notif_data else 0 }} lượt nộp bài thi TOEIC &amp; Quiz.</span>
+                    </div>
+                  </a>
+                  <a href="{{ url_for('admin.audit_logs') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all">
+                    <div class="rounded-circle bg-purple-subtle text-purple d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                      <i class="ph-bold ph-clock-counter-clockwise"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold text-dark small d-block mb-0.5">Nhật ký Hệ thống (Audit)</span>
+                      <span class="text-muted small text-truncate d-block" style="font-size: 0.76rem; max-width: 220px;">
+                        {{ admin_notif_data.latest_audit.details if admin_notif_data and admin_notif_data.latest_audit else 'Ghi nhận đầy đủ lịch sử quản trị.' }}
+                      </span>
+                    </div>
+                  </a>
+                </div>
+                <div class="notif-footer border-top py-2.5 px-3 bg-light text-center">
+                  <a href="{{ url_for('admin.audit_logs') }}" class="text-primary small fw-semibold text-decoration-none">Xem toàn bộ Nhật ký Audit Log →</a>
+                </div>
+                {% else %}
+                <!-- STUDENT NOTIFICATIONS -->
+                <div class="notif-header d-flex justify-content-between align-items-center px-3 py-3 bg-light border-bottom">
+                  <span class="fw-bold text-dark" style="font-size:0.88rem;">Thông báo học tập</span>
+                  <span class="badge bg-primary-subtle text-primary rounded-pill small">Hôm nay</span>
+                </div>
+                <div class="notif-body p-2.5">
+                  {% if daily_goal_stat and not daily_goal_stat.is_completed %}
+                  <a href="{{ url_for('learning.lessons') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2" style="background-color: #fff7ed; border: 1px solid #fed7aa;">
+                    <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
+                      <i class="ph-bold ph-alarm"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <span class="fw-bold text-dark small d-block mb-0.5">Nhắc nhở Mục tiêu ngày</span>
+                        <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">Trước 24:00</span>
+                      </div>
+                      <span class="text-danger-emphasis small d-block mb-1" style="font-size: 0.75rem;">
+                        Còn thiếu <strong>{{ daily_goal_stat.remaining_xp }} XP</strong> để mở rương +50 XP &amp; giữ chuỗi {{ daily_goal_stat.streak }} ngày streak!
+                      </span>
+                      <div class="progress rounded-pill" style="height: 5px; background-color: #ffedd5;">
+                        {% set goal_pct = [100, ((daily_goal_stat.progress_xp / daily_goal_stat.target_xp) * 100)|int]|min if daily_goal_stat.target_xp > 0 else 0 %}
+                        <div class="progress-bar bg-warning rounded-pill" style="width: {{ goal_pct }}%;"></div>
+                      </div>
+                    </div>
+                  </a>
+                  {% endif %}
+                  <a href="{{ url_for('learning.vocabulary') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all mb-2">
+                    <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
+                      <i class="ph-bold ph-alarm"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold text-dark small d-block mb-0.5">Ôn tập từ vựng SRS</span>
+                      <span class="text-muted small" style="font-size: 0.75rem;">Ôn lại các từ đến hạn để ghi nhớ lâu hơn.</span>
+                    </div>
+                  </a>
+                  <a href="{{ url_for('learning.lessons') }}" class="d-flex align-items-start gap-3 p-2.5 rounded-3 text-decoration-none hover-bg-light transition-all">
+                    <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
+                      <i class="ph-bold ph-flame"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold text-dark small d-block mb-0.5">Duy trì Streak</span>
+                      <span class="text-muted small" style="font-size: 0.75rem;">Hoàn thành ít nhất 1 bài học hôm nay!</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="notif-footer border-top py-2.5 px-3 bg-light text-center">
+                  <a href="{{ url_for('learning.gamification_hub') }}" class="text-primary small fw-semibold text-decoration-none">Xem nhiệm vụ &amp; xếp hạng →</a>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Sun / Moon Theme Toggle -->
+            <button type="button" class="topbar-icon-btn" data-theme-toggle title="Chuyển đổi Chế độ Sáng / Tối (Phím T)" aria-label="Chuyển đổi giao diện sáng tối">
+              <i class="ph-bold ph-moon"></i>
+            </button>
+
+            <!-- Cute Cat Palette Cycler Button (Click to switch cozy themes!) -->
+            <button type="button" class="topbar-icon-btn nyan-palette-cat-btn" data-palette-cycle title="Đổi bảng màu dễ thương (Matcha / Lavender / Sakura / Sky)" aria-label="Đổi bảng màu dễ thương">
+              {{ cat_mini_head(22, '#8e8e8e') }}
+            </button>
+
+            <!-- Full Theme Customizer Modal -->
+            <button type="button" class="topbar-icon-btn d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#themeModal" title="Tùy biến bảng màu &amp; Trợ năng" aria-label="Tùy biến giao diện">
+              <i class="ph-bold ph-palette"></i>
+            </button>
+
+            <!-- Cute User Avatar Pill -->
+            <a href="{{ url_for('main.profile') }}" class="nyan-user-pill d-none d-sm-inline-flex" title="Hồ sơ cá nhân">
+              <span class="nyan-user-pill-avatar">
+                {% if current_user.avatar and current_user.avatar != 'default_avatar.png' %}
+                <img src="{{ url_for('static', filename='uploads/avatars/' + current_user.avatar) }}" class="w-100 h-100 object-fit-cover" alt="Avatar">
+                {% else %}
+                {{ current_user.username[0].upper() }}
+                {% endif %}
+              </span>
+              <span class="text-truncate" style="max-width: 90px;">{{ current_user.username }}</span>
+            </a>
+          </div>
+        </header>
 
         <!-- Main Content Area Wrapper -->
-        <div class="flex-grow-1 bg-light-subtle overflow-auto d-flex flex-column">
+        <div class="flex-grow-1 d-flex flex-column">
   {% else %}
-    <!-- Layout for public visitors: Topbar navbar layout -->
+    <!-- Layout for public visitors: Morphing Floating Pill Navbar -->
     <nav class="navbar navbar-expand-lg sticky-top app-navbar">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
-          <span class="brand-mark">E</span><span>English<span class="brand-accent">Mate</span></span>
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="{{ url_for('main.index') }}">
+          <span class="nyan-brand-cat-badge">{{ cat_logo(30) }}</span>
+          <span class="fw-900" style="font-weight: 900;">English<span style="color: var(--nyan-gold);">Mate</span></span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false" aria-label="Mở/đóng menu điều hướng">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false" aria-label="Mở/đóng menu điều hướng">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="appNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
             <li class="nav-item"><a class="nav-link" href="{{ url_for('main.index') }}">Trang chủ</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('main.how_to_learn') }}">Cách học</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('main.faq') }}">FAQ</a></li>
-            <li class="nav-item d-flex align-items-center me-lg-2">
-              <button type="button" class="btn btn-light btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center" data-theme-toggle title="Chuyển đổi Chế độ Sáng / Tối (T)" aria-label="Chuyển đổi giao diện">
+            <li class="nav-item d-flex align-items-center gap-1.5 mx-lg-1">
+              <button type="button" id="nyanSkyToggle" class="topbar-icon-btn d-none" title="Đổi bầu trời Ngày / Đêm" aria-label="Đổi bầu trời Ngày / Đêm" style="width: 34px !important; height: 34px !important;">
+                <i class="ph-bold ph-sun"></i>
+              </button>
+              <button type="button" class="topbar-icon-btn" data-theme-toggle title="Chuyển đổi Chế độ Sáng / Tối (T)" aria-label="Chuyển đổi giao diện" style="width: 34px !important; height: 34px !important;">
                 <i class="ph-bold ph-moon"></i>
               </button>
             </li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Đăng nhập</a></li>
-            <li class="nav-item"><a class="btn btn-primary btn-sm ms-lg-2 px-3" href="{{ url_for('auth.register') }}">Đăng ký miễn phí</a></li>
+            <li class="nav-item"><a class="btn btn-primary btn-sm rounded-pill ms-lg-1 px-3.5 py-2" href="{{ url_for('auth.register') }}">Đăng ký miễn phí</a></li>
           </ul>
         </div>
       </div>
@@ -339,78 +371,95 @@
   </main>
 
   {% if current_user.is_authenticated %}
-        </div> <!-- Closes .flex-grow-1 (Main Content Area Wrapper) -->
-      </div> <!-- Closes .d-flex (Main body split container) -->
-    </div> <!-- Closes .d-flex (Outer full-height container) -->
+        </div> <!-- Closes Main Content Area Wrapper -->
+      </div> <!-- Closes Right Side Column -->
+    </div> <!-- Closes .nyan-app-frame -->
   {% else %}
-    <footer class="app-footer">
-      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span>© 2026 EnglishMate</span>
-        <span>Học một chút. Tiến bộ mỗi ngày.</span>
+    {% block public_footer %}
+    <footer class="app-footer py-4 border-top" style="background: var(--nyan-surface-card);">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+        <span class="fw-bold">© 2026 EnglishMate · Built for short daily study sessions :3</span>
+        <span class="text-muted">Học một chút. Tiến bộ mỗi ngày.</span>
       </div>
     </footer>
+    {% endblock %}
   {% endif %}
-  <!-- PRO Upgrade Modal -->
+  <!-- PRO Upgrade Modal (Cozy Sky Cloud Header + Peeking Cat + Pastel Cards!) -->
   <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="proModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 620px;">
       <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-        <div class="modal-header border-0 p-4 pb-3 text-white position-relative" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);">
-          <div class="w-100 text-center pb-2">
-            <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold small mb-2">
-              <i class="ph-fill ph-crown"></i> GÓI HỌC CAO CẤP
+        <div class="nyan-sky-modal-header border-0 position-relative">
+          <!-- Fluffy decorative clouds -->
+          <svg class="position-absolute" style="top: 16px; left: 46%; width: 58px; opacity: 0.92;" viewBox="0 0 80 42" fill="none" aria-hidden="true"><path d="M16 36H64C71 36 76 31 76 24C76 18 71 13 65 13C63 6 56 2 48 2C39 2 31 7 29 15C21 15 14 20 14 28C14 33 15 36 16 36Z" fill="#ffffff"/></svg>
+          <svg class="position-absolute" style="top: 24px; right: 90px; width: 42px; opacity: 0.85;" viewBox="0 0 80 42" fill="none" aria-hidden="true"><path d="M16 36H64C71 36 76 31 76 24C76 18 71 13 65 13C63 6 56 2 48 2C39 2 31 7 29 15C21 15 14 20 14 28C14 33 15 36 16 36Z" fill="#ffffff"/></svg>
+          <div style="max-width: 390px; position: relative; z-index: 3;">
+            <span class="badge rounded-pill px-3 py-1 fw-bold small mb-2" style="background: rgba(255,255,255,0.82); color: #3a3450;">
+              <i class="ph-fill ph-crown" style="color: #e9a52a;"></i> GÓI HỌC CAO CẤP
             </span>
-            <h3 class="fw-bold text-white mb-1" id="proModalLabel">EnglishMate PRO</h3>
-            <p class="text-white-50 small mb-0">Mở khóa toàn bộ tiềm năng học tiếng Anh không giới hạn</p>
+            <h3 class="fw-900 mb-1" id="proModalLabel" style="font-weight: 900; font-size: 1.65rem;">Học tiếng Anh trọn vẹn cùng EnglishMate PRO.</h3>
+            <p class="small mb-0" style="opacity: 0.82;">Đủ mọi thứ để chinh phục tiếng Anh nhẹ nhàng mỗi ngày.</p>
           </div>
-          <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="nyan-modal-peeking-cat">{{ cat_peeking(94) }}</div>
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white rounded-circle p-2 opacity-100 shadow-sm" style="z-index: 5; width: 12px; height: 12px;" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-4 bg-white">
-          <div class="d-flex flex-column gap-3 mb-4">
-            <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle bg-success-subtle text-success p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
-                <i class="ph-bold ph-check fs-5"></i>
-              </div>
-              <div>
-                <strong class="d-block text-dark small">Không giới hạn bài thi TOEIC & IELTS</strong>
-                <span class="text-muted small" style="font-size: 0.78rem;">Làm toàn bộ đề thi thử không giới hạn lượt và thời gian.</span>
-              </div>
-            </div>
-            <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle bg-primary-subtle text-primary p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
-                <i class="ph-bold ph-sparkle fs-5"></i>
-              </div>
-              <div>
-                <strong class="d-block text-dark small">Kho 5,000+ từ vựng chuyên ngành & CEFR</strong>
-                <span class="text-muted small" style="font-size: 0.78rem;">Truy cập tất cả các chủ đề thương mại, IT, y tế, du lịch...</span>
+        <div class="modal-body p-4 nyan-sky-modal-body">
+          <div class="row g-2.5 mb-3">
+            <div class="col-6">
+              <div class="tint-card tint-coral p-3 h-100 d-flex flex-column justify-content-between">
+                <div class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center mb-2 shadow-2xs" style="width: 34px; height: 34px; color: #e0533d;">
+                  <i class="ph-bold ph-certificate fs-5"></i>
+                </div>
+                <div>
+                  <strong class="d-block small fw-800">Luyện đề không giới hạn</strong>
+                  <span class="text-muted" style="font-size: 0.74rem;">TOEIC, IELTS &amp; Quiz chấm điểm tức thì</span>
+                </div>
               </div>
             </div>
-            <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle bg-warning-subtle text-warning p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
-                <i class="ph-bold ph-chart-line-up fs-5"></i>
-              </div>
-              <div>
-                <strong class="d-block text-dark small">Báo cáo phân tích AI chuyên sâu</strong>
-                <span class="text-muted small" style="font-size: 0.78rem;">Chẩn đoán chính xác điểm yếu ngữ pháp và lộ trình khắc phục.</span>
+            <div class="col-6">
+              <div class="tint-card tint-green p-3 h-100 d-flex flex-column justify-content-between">
+                <div class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center mb-2 shadow-2xs" style="width: 34px; height: 34px; color: #3f9e6e;">
+                  <i class="ph-bold ph-books fs-5"></i>
+                </div>
+                <div>
+                  <strong class="d-block small fw-800">Kho 5,000+ từ vựng SRS</strong>
+                  <span class="text-muted" style="font-size: 0.74rem;">Ôn đúng lúc sắp quên theo chuẩn CEFR</span>
+                </div>
               </div>
             </div>
-            <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle bg-info-subtle text-info p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
-                <i class="ph-bold ph-shield-check fs-5"></i>
+            <div class="col-6">
+              <div class="tint-card tint-amber p-3 h-100 d-flex flex-column justify-content-between">
+                <div class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center mb-2 shadow-2xs" style="width: 34px; height: 34px; color: #d58b22;">
+                  <i class="ph-bold ph-sparkle fs-5"></i>
+                </div>
+                <div>
+                  <strong class="d-block small fw-800">Đủ 4 kỹ năng &amp; AI</strong>
+                  <span class="text-muted" style="font-size: 0.74rem;">Nghe, Nói, Đọc, Viết kèm phản hồi chi tiết</span>
+                </div>
               </div>
-              <div>
-                <strong class="d-block text-dark small">Trải nghiệm không quảng cáo & Hỗ trợ ưu tiên</strong>
-                <span class="text-muted small" style="font-size: 0.78rem;">Tập trung tối đa cho việc học của bạn.</span>
+            </div>
+            <div class="col-6">
+              <div class="tint-card tint-sky p-3 h-100 d-flex flex-column justify-content-between">
+                <div class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center mb-2 shadow-2xs" style="width: 34px; height: 34px; color: #2f9d91;">
+                  <i class="ph-bold ph-game-controller fs-5"></i>
+                </div>
+                <div>
+                  <strong class="d-block small fw-800">Minigame &amp; Chuỗi Streak</strong>
+                  <span class="text-muted" style="font-size: 0.74rem;">Học mà chơi, mở rương XP mỗi ngày</span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="card p-3 rounded-3 bg-light border text-center mb-3">
+          <div class="p-3 rounded-4 border text-center mb-3" style="background: var(--nyan-paper-grid);">
             <span class="text-muted small">Ưu đãi trải nghiệm học viên</span>
-            <div class="fw-bold text-primary fs-4 mt-1">Miễn phí trải nghiệm <span class="badge bg-success text-white small fs-6 ms-1">PRO</span></div>
+            <div class="fw-900 fs-5 mt-0.5" style="color: var(--nyan-mint);">Miễn phí trải nghiệm <span class="badge rounded-pill px-2.5 ms-1" style="background: var(--nyan-gold); color: var(--nyan-ink-deep);">PRO</span></div>
             <span class="text-muted" style="font-size: 0.75rem;">Toàn bộ tính năng nâng cao đang được mở miễn phí cho bạn!</span>
           </div>
-          <button type="button" class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold shadow-xs" data-bs-dismiss="modal">
-            Tiếp tục trải nghiệm học tập
-          </button>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-nyan-white px-3.5" data-bs-dismiss="modal">Để sau</button>
+            <button type="button" class="btn btn-primary px-4 fw-800" data-bs-dismiss="modal">
+              Học ngay →
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -431,6 +480,7 @@
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
   <script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
   <script src="{{ url_for('static', filename='js/ux.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/nyan_effects.js') }}?v=1.0"></script>
   {% if current_user.is_authenticated and not current_user.is_admin %}
   <script src="{{ url_for('static', filename='js/vocab_notifications.js') }}"></script>
   {% endif %}

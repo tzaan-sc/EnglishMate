@@ -1,7 +1,19 @@
 {% extends "base.html" %}
+{% from "partials/_nyan_cats.html" import cat_offer %}
 
 {% block content %}
 <div class="container-fluid max-w-7xl py-4">
+
+    <!-- Cozy Minigames Header Banner -->
+    <div class="page-header-card nyan-blob-card p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h2 class="fw-900 mb-1" style="font-size: 1.7rem;">Minigame phản xạ.</h2>
+        <p class="text-secondary small mb-0">Chọn bộ từ bên dưới — dùng chung cho tất cả các game luyện từ vựng siêu vui!</p>
+      </div>
+      <div class="d-none d-md-block" style="width: 92px; margin-bottom: -18px;">
+        {{ cat_offer('paw') }}
+      </div>
+    </div>
 
     <!-- Breadcrumb Navigation -->
     <nav class="app-breadcrumb mb-3" aria-label="breadcrumb">

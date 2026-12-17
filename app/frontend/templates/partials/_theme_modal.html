@@ -50,26 +50,26 @@
         <!-- 2. Color Schemes (Màu sắc chủ đạo) -->
         <div class="mb-4">
           <label class="fw-bold text-dark small text-uppercase mb-2 d-block" style="font-size: 0.75rem; letter-spacing: 0.05em;">Bảng màu Chủ đạo (Color Scheme)</label>
-          <div class="d-flex gap-2.5 flex-wrap">
-            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn active" data-scheme="emerald" onclick="setScheme('emerald')">
-              <span class="rounded-circle" style="width: 14px; height: 14px; background: #059669;"></span>
-              <span class="small fw-semibold">Emerald (Mặc định)</span>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn active" data-scheme="warm" onclick="setScheme('warm')">
+              <span class="rounded-circle" style="width: 14px; height: 14px; background: linear-gradient(135deg, #4a5a27 50%, #efa53a 50%);"></span>
+              <span class="small fw-semibold">Matcha &amp; Mật Ong (Mặc định)</span>
             </button>
-            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="ocean" onclick="setScheme('ocean')">
-              <span class="rounded-circle" style="width: 14px; height: 14px; background: #0284c7;"></span>
-              <span class="small fw-semibold">Ocean Blue</span>
+            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="lavender" onclick="setScheme('lavender')">
+              <span class="rounded-circle" style="width: 14px; height: 14px; background: linear-gradient(135deg, #524a96 50%, #e2a6c6 50%);"></span>
+              <span class="small fw-semibold">Oải Hương Nyan</span>
+            </button>
+            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="sakura" onclick="setScheme('sakura')">
+              <span class="rounded-circle" style="width: 14px; height: 14px; background: linear-gradient(135deg, #8c3b55 50%, #eb6a8c 50%);"></span>
+              <span class="small fw-semibold">Sakura Hồng Đào</span>
+            </button>
+            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="sky" onclick="setScheme('sky')">
+              <span class="rounded-circle" style="width: 14px; height: 14px; background: linear-gradient(135deg, #255f73 50%, #3299b8 50%);"></span>
+              <span class="small fw-semibold">Sky Bạc Hà</span>
             </button>
             <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="sunset" onclick="setScheme('sunset')">
-              <span class="rounded-circle" style="width: 14px; height: 14px; background: #ea580c;"></span>
-              <span class="small fw-semibold">Sunset Orange</span>
-            </button>
-            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="purple" onclick="setScheme('purple')">
-              <span class="rounded-circle" style="width: 14px; height: 14px; background: #8b5cf6;"></span>
-              <span class="small fw-semibold">Royal Purple</span>
-            </button>
-            <button type="button" class="btn rounded-pill px-3 py-1.5 border d-flex align-items-center gap-2 scheme-btn" data-scheme="rose" onclick="setScheme('rose')">
-              <span class="rounded-circle" style="width: 14px; height: 14px; background: #e11d48;"></span>
-              <span class="small fw-semibold">Rose Pink</span>
+              <span class="rounded-circle" style="width: 14px; height: 14px; background: linear-gradient(135deg, #7c4028 50%, #ea753c 50%);"></span>
+              <span class="small fw-semibold">Hoàng Hôn Ấm</span>
             </button>
           </div>
         </div>
@@ -79,7 +79,8 @@
           <div class="col-6">
             <label class="fw-bold text-dark small text-uppercase mb-2 d-block" style="font-size: 0.75rem; letter-spacing: 0.05em;">Kiểu Font chữ</label>
             <select class="form-select form-select-sm bg-light border fw-medium rounded-3" id="themeFontSelect" onchange="setFontFamily(this.value)">
-              <option value="manrope" selected>Manrope (Hiện đại, sắc nét)</option>
+              <option value="nunito" selected>Nunito (Bo tròn dễ thương)</option>
+              <option value="manrope">Manrope (Hiện đại, sắc nét)</option>
               <option value="system">System UI (Hệ điều hành)</option>
               <option value="serif">Serif (Trang nhã)</option>
               <option value="dyslexic">OpenDyslexic (Dễ đọc chống loạn thị)</option>
@@ -154,12 +155,13 @@ function updateThemeUI() {
   document.getElementById('checkLight').classList.toggle('d-none', isDark);
   document.getElementById('checkDark').classList.toggle('d-none', !isDark);
 
-  const scheme = localStorage.getItem('em_scheme') || 'emerald';
+  const rawScheme = localStorage.getItem('em_scheme') || 'warm';
+  const scheme = (rawScheme === 'emerald') ? 'warm' : (rawScheme === 'purple' ? 'lavender' : (rawScheme === 'rose' ? 'sakura' : (rawScheme === 'ocean' ? 'sky' : rawScheme)));
   document.querySelectorAll('.scheme-btn').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-scheme') === scheme);
   });
 
-  const font = localStorage.getItem('em_font') || 'manrope';
+  const font = localStorage.getItem('em_font') || 'nunito';
   document.getElementById('themeFontSelect').value = font;
 
   const scale = localStorage.getItem('em_font_scale') || '100';
@@ -180,13 +182,22 @@ function setThemeMode(mode) {
 }
 
 function setScheme(scheme) {
-  document.documentElement.setAttribute('data-scheme', scheme);
-  try { localStorage.setItem('em_scheme', scheme); } catch(e){}
+  if (!scheme || scheme === 'warm' || scheme === 'emerald') {
+    document.documentElement.removeAttribute('data-scheme');
+    try { localStorage.setItem('em_scheme', 'warm'); } catch(e){}
+  } else {
+    document.documentElement.setAttribute('data-scheme', scheme);
+    try { localStorage.setItem('em_scheme', scheme); } catch(e){}
+  }
   updateThemeUI();
 }
 
 function setFontFamily(font) {
-  document.documentElement.setAttribute('data-font', font);
+  if (!font || font === 'nunito') {
+    document.documentElement.removeAttribute('data-font');
+  } else {
+    document.documentElement.setAttribute('data-font', font);
+  }
   try { localStorage.setItem('em_font', font); } catch(e){}
 }
 
@@ -207,8 +218,8 @@ function toggleReduceMotion(enabled) {
 
 function resetThemeSettings() {
   setThemeMode('light');
-  setScheme('emerald');
-  setFontFamily('manrope');
+  setScheme('warm');
+  setFontFamily('nunito');
   setFontScale('100');
   toggleHighContrast(false);
   toggleReduceMotion(false);

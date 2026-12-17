@@ -1,27 +1,30 @@
-{% extends "base.html" %}{% from "macros.html" import field %}
+{% extends "base.html" %}{% from "macros.html" import field %}{% from "partials/_nyan_cats.html" import cat_logo, cat_offer %}
 {% block title %}Đăng nhập · EnglishMate{% endblock %}
 {% block content %}
 <section class="auth-shell">
     <div class="auth-card">
-        <div class="auth-copy">
+        <div class="auth-copy position-relative overflow-hidden">
             <div class="auth-brand-logo">
                 <a class="d-flex align-items-center gap-2 text-decoration-none" href="{{ url_for('main.index') }}">
-                    <span class="brand-mark-light">E</span><span class="brand-name-light">English<span class="brand-accent-light">Mate</span></span>
+                    <span class="nyan-brand-cat-badge">{{ cat_logo(30) }}</span><span class="brand-name-light fw-900">English<span class="brand-accent-light" style="color: var(--nyan-gold);">Mate</span></span>
                 </a>
             </div>
-            <div class="auth-copy-body">
-                
+            <div class="auth-copy-body position-relative" style="z-index: 2;">
+                <span class="badge rounded-pill px-3 py-1 mb-3 fw-800" style="background: rgba(255,246,221,0.16); color: var(--nyan-gold); width: fit-content;">🐾 Chào bạn quay lại</span>
                 <h1>Tiếp tục hành trình của bạn.</h1>
                 <p>Mỗi lần quay lại là thêm một bước gần hơn đến sự tự tin.</p>
                 <div class="quote">“Small steps every day lead to big changes.”</div>
             </div>
-            <div class="auth-copy-footer">
-                <span>© EnglishMate </span>
+            <div class="position-absolute" style="right: 14px; bottom: -8px; width: 135px; opacity: 0.95; pointer-events: none;">
+                {{ cat_offer('sprout') }}
+            </div>
+            <div class="auth-copy-footer position-relative" style="z-index: 2;">
+                <span>© 2026 EnglishMate :3</span>
             </div>
         </div>
         <div class="auth-form">
-            <h2>Đăng nhập</h2>
-            <p class="text-secondary">Tiếp tục hành trình học tập của bạn.</p>
+            <h2 class="fw-900">Đăng nhập.</h2>
+            <p class="text-secondary">Tiếp tục hành trình học tập nhẹ nhàng mỗi ngày.</p>
             <form method="post">
                 {{ form.hidden_tag() }}
                 {{ field(form.email) }}

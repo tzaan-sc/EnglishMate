@@ -1,5 +1,12 @@
+{% from "partials/_nyan_cats.html" import cat_logo, cat_mini_head %}
 <div class="d-flex flex-column h-100 justify-content-between">
-    <div class="sidebar-menu p-3 overflow-auto">
+    <!-- SIDEBAR BRAND HEADER (Cozy Nyan-style Olive Anchor) -->
+    <a class="sidebar-brand-bar" href="{{ url_for('admin.dashboard') if current_user.is_authenticated and current_user.is_admin else url_for('main.dashboard') }}" title="EnglishMate">
+        <span class="nyan-brand-cat-badge">{{ cat_logo(30) }}</span>
+        <span class="nyan-brand-wordmark sidebar-brand-text">English<span class="brand-accent">Mate</span></span>
+    </a>
+
+    <div class="sidebar-menu px-2.5 pb-2 pt-1 overflow-auto flex-grow-1">
         <ul class="nav nav-pills flex-column gap-1">
             {% if current_user.is_authenticated and current_user.is_admin %}
             <!-- ADMIN MANAGEMENT SECTION (FOR ADMINS) -->
@@ -250,32 +257,59 @@
         </ul>
     </div>
     
-    <!-- SIDEBAR PROFILE FOOTER -->
-    <div class="sidebar-profile p-3 border-top bg-white">
-        <div class="d-flex align-items-center justify-content-between profile-row">
-            <a href="{{ url_for('main.profile') }}" class="d-flex align-items-center gap-3 text-truncate text-decoration-none" title="Xem hồ sơ cá nhân">
-                <div class="profile-avatar-circle flex-shrink-0">
-                    {% if current_user.avatar and current_user.avatar != 'default_avatar.png' %}
-                    <img src="{{ url_for('static', filename='uploads/avatars/' + current_user.avatar) }}" class="w-100 h-100 rounded-circle object-fit-cover" alt="Avatar" loading="lazy" decoding="async">
-                    {% else %}
-                    {{ current_user.username[0].upper() }}
-                    {% endif %}
-                </div>
-                <div class="d-flex flex-column text-truncate sidebar-user-info" style="max-width: 120px;">
-                    <span class="fw-bold text-dark text-truncate small" title="{{ current_user.full_name or current_user.username }}">{{ current_user.full_name or current_user.username }}</span>
-                    {% if current_user.is_admin %}
-                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5 mt-0.5" style="font-size: 0.64rem; width: fit-content;">Quản trị viên</span>
-                    {% else %}
-                    <span class="text-muted" style="font-size: 0.74rem;">Học viên</span>
-                    {% endif %}
-                </div>
-            </a>
-            <form method="post" action="{{ url_for('auth.logout') }}" class="m-0 sidebar-logout-form">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class="btn btn-sm btn-light border-0 text-muted p-2 d-flex align-items-center justify-content-center rounded-3" type="submit" title="Đăng xuất" style="transition: all 0.2s ease;" onmouseover="this.classList.add('text-danger')" onmouseout="this.classList.remove('text-danger')">
-                    <svg class="app-icon"><use href="#icon-logout"></use></svg>
-                </button>
-            </form>
+    <!-- SIDEBAR BOTTOM CONTROLS: Collapse + Cozy PRO Card + Profile Footer -->
+    <div class="mt-auto">
+        {% if sidebar_prefix == 'desktop' %}
+        <div class="px-2.5 pb-1.5">
+            <button type="button" class="sidebar-collapse-btn" data-sidebar-collapse title="Thu gọn / Mở rộng thanh bên">
+                <i class="ph-bold ph-caret-double-left sidebar-collapse-icon" style="transition: transform 220ms ease;"></i>
+                <span class="sidebar-collapse-label">Thu gọn</span>
+            </button>
+        </div>
+        {% endif %}
+
+        {% if current_user.is_authenticated and not current_user.is_admin %}
+        <div class="px-2.5 pb-2">
+            <button type="button" class="sidebar-premium-card" data-bs-toggle="modal" data-bs-target="#proModal" title="Xem gói EnglishMate PRO">
+                <span class="d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px;">
+                    {{ cat_mini_head(28, '#a0a0a0') }}
+                </span>
+                <span class="sidebar-premium-copy flex-grow-1 lh-sm">
+                    <span class="d-block fw-800" style="font-size: 0.78rem; color: #fff6dd;">Nâng cấp</span>
+                    <span class="d-block fw-900" style="font-size: 0.82rem; color: var(--nyan-gold);">PRO miễn phí</span>
+                </span>
+                <i class="ph-bold ph-arrow-right sidebar-premium-copy" style="color: var(--nyan-gold); font-size: 0.9rem;"></i>
+            </button>
+        </div>
+        {% endif %}
+
+        <!-- SIDEBAR PROFILE FOOTER -->
+        <div class="sidebar-profile p-2.5">
+            <div class="d-flex align-items-center justify-content-between profile-row">
+                <a href="{{ url_for('main.profile') }}" class="d-flex align-items-center gap-2.5 text-truncate text-decoration-none" title="Xem hồ sơ cá nhân">
+                    <div class="profile-avatar-circle flex-shrink-0">
+                        {% if current_user.avatar and current_user.avatar != 'default_avatar.png' %}
+                        <img src="{{ url_for('static', filename='uploads/avatars/' + current_user.avatar) }}" class="w-100 h-100 rounded-circle object-fit-cover" alt="Avatar" loading="lazy" decoding="async">
+                        {% else %}
+                        {{ current_user.username[0].upper() }}
+                        {% endif %}
+                    </div>
+                    <div class="d-flex flex-column text-truncate sidebar-user-info" style="max-width: 112px;">
+                        <span class="fw-bold text-dark text-truncate small" title="{{ current_user.full_name or current_user.username }}">{{ current_user.full_name or current_user.username }}</span>
+                        {% if current_user.is_admin %}
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5 mt-0.5" style="font-size: 0.64rem; width: fit-content;">Quản trị viên</span>
+                        {% else %}
+                        <span class="text-muted" style="font-size: 0.72rem;">Học viên · Lv.{{ current_user.get_level() }}</span>
+                        {% endif %}
+                    </div>
+                </a>
+                <form method="post" action="{{ url_for('auth.logout') }}" class="m-0 sidebar-logout-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm border-0 p-2 d-flex align-items-center justify-content-center rounded-3" type="submit" title="Đăng xuất" style="background: rgba(255,255,255,0.1); color: var(--nyan-sidebar-text);">
+                        <svg class="app-icon m-0"><use href="#icon-logout"></use></svg>
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 </div>

@@ -1,0 +1,263 @@
+{# =========================================================================
+   ENGLISHMATE CUTE CAT MASCOT SVG LIBRARY (Nyan-inspired Storybook Vectors)
+   Reusable Jinja2 macros: zero external images, ultra-crisp at any DPI!
+   ========================================================================= #}
+
+{% macro cat_logo(size=28) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <!-- Round plump peeking grey cat inside white square -->
+  <path d="M9 38C9 26 12 18 20 18C28 18 31 26 31 38Z" fill="#8e8e8e"/>
+  <path d="M12 22L10 11L19 17Z" fill="#8e8e8e"/>
+  <path d="M28 22L30 11L21 17Z" fill="#8e8e8e"/>
+  <path d="M13 19.5L12 13.8L17 17.5Z" fill="#f09ab0" opacity="0.65"/>
+  <path d="M27 19.5L28 13.8L23 17.5Z" fill="#f09ab0" opacity="0.65"/>
+  <circle cx="16.2" cy="25.5" r="1.6" fill="#ffffff"/>
+  <circle cx="24.2" cy="25.5" r="1.6" fill="#ffffff"/>
+  <path d="M18 28.4C18.7 29.7 20 29.7 20.5 28.5C21 29.7 22.3 29.7 23 28.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="13.5" cy="28" rx="1.7" ry="1" fill="#f09ab0" opacity="0.7"/>
+  <ellipse cx="26.8" cy="28" rx="1.7" ry="1" fill="#f09ab0" opacity="0.7"/>
+</svg>
+{% endmacro %}
+
+{% macro cat_mini_head(size=22, color='#8e8e8e') %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M5 18C5 11.5 9.5 8 16 8C22.5 8 27 11.5 27 18C27 24.2 22.2 27.5 16 27.5C9.8 27.5 5 24.2 5 18Z" fill="{{ color }}"/>
+  <path d="M7.5 13L6.5 4.5L14 9Z" fill="{{ color }}"/>
+  <path d="M24.5 13L25.5 4.5L18 9Z" fill="{{ color }}"/>
+  <circle cx="12.2" cy="17.2" r="1.5" fill="#ffffff"/>
+  <circle cx="19.8" cy="17.2" r="1.5" fill="#ffffff"/>
+  <path d="M13.8 20C14.5 21.1 15.6 21.1 16 20C16.4 21.1 17.5 21.1 18.2 20" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% endmacro %}
+
+{% macro cat_umbrella() %}
+<svg viewBox="0 0 180 175" fill="none" class="w-100 h-auto" aria-hidden="true">
+  <!-- Upside-down striped red & cream umbrella catching falling grades -->
+  <g transform="rotate(-12 90 70)">
+    <!-- Handle stick -->
+    <path d="M88 68L88 122" stroke="#5b3b2c" stroke-width="4" stroke-linecap="round"/>
+    <!-- Striped canopy bowl -->
+    <path d="M36 42C44 74 66 86 88 86C110 86 132 74 140 42C125 50 107 52 88 52C69 52 51 50 36 42Z" fill="#e0533d"/>
+    <path d="M56 47C62 72 74 84 88 86C80 73 75 61 73 50C67 49 61 48 56 47Z" fill="#fff9ee"/>
+    <path d="M103 50C101 61 96 73 88 86C102 84 114 72 120 47C115 48 109 49 103 50Z" fill="#fff9ee"/>
+    <path d="M88 86C88 86 84 68 88 52C92 68 88 86 88 86Z" fill="#e0533d"/>
+    <!-- Tip -->
+    <circle cx="88" cy="90" r="3.5" fill="#5b3b2c"/>
+  </g>
+  <!-- Happy round grey cat peeking from bottom right -->
+  <g transform="translate(36, 86)">
+    <!-- Ears -->
+    <path d="M22 36L16 11L44 23Z" fill="#8e8e8e"/>
+    <path d="M98 36L104 11L76 23Z" fill="#8e8e8e"/>
+    <path d="M25 31L22 17L39 24Z" fill="#f09ab0" opacity="0.55"/>
+    <path d="M95 31L98 17L81 24Z" fill="#f09ab0" opacity="0.55"/>
+    <!-- Plump body -->
+    <path d="M8 94C6 52 24 22 60 22C96 22 114 52 112 94Z" fill="#8e8e8e"/>
+    <!-- Happy > < eyes -->
+    <path d="M36 46L44 50L36 54" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 46L76 50L84 54" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Blush -->
+    <ellipse cx="33" cy="59" rx="6" ry="3.4" fill="#f09ab0" opacity="0.8"/>
+    <ellipse cx="87" cy="59" rx="6" ry="3.4" fill="#f09ab0" opacity="0.8"/>
+    <!-- Cute w mouth -->
+    <path d="M50 56C52.5 61 57.5 61 60 56.5C62.5 61 67.5 61 70 56" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tiny paws holding umbrella handle -->
+    <ellipse cx="48" cy="36" rx="7" ry="5" fill="#9c9c9c"/>
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro cat_streak_face(streak_num=0, is_lit=false) %}
+<svg viewBox="0 0 185 155" fill="none" class="w-100 h-auto" aria-hidden="true">
+  <!-- Curly Golden Tail -->
+  <path d="M135 124C155 130 172 118 166 96" stroke="{{ '#f97316' if is_lit else '#f7cb57' }}" stroke-width="11" stroke-linecap="round"/>
+  <!-- Whiskers -->
+  <path d="M10 80L25 83M8 96L24 94" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <path d="M162 72L147 76M165 88L149 88" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <!-- Marshmallow Cat Silhouette -->
+  <path d="M34 45L30 14C30 9 36 7 40 10L66 28C78 24 96 24 108 28L134 10C138 7 144 9 144 14L140 45C148 58 150 76 147 104C144 128 124 136 87 136C50 136 30 128 27 104C24 76 26 58 34 45Z" fill="#fffaf0"/>
+  <!-- Honey-orange ear cap pattern -->
+  <path d="M34 45L30 14C30 9 36 7 40 10L66 28C78 24 96 24 108 28L134 10C138 7 144 9 144 14L140 45C130 40 116 54 104 42C94 34 80 34 70 42C58 54 44 40 34 45Z" fill="{{ '#fb923c' if is_lit else '#f7cb57' }}"/>
+  <!-- Soft pink blush -->
+  <ellipse cx="46" cy="96" rx="8.5" ry="5" fill="#f09ab0" opacity="0.85"/>
+  <ellipse cx="128" cy="96" rx="8.5" ry="5" fill="#f09ab0" opacity="0.85"/>
+  <!-- Big Streak Count right in center! -->
+  <text x="87" y="106" text-anchor="middle" fill="#2b3318" font-family="Nunito, sans-serif" font-weight="900" font-size="48">{{ streak_num }}</text>
+</svg>
+{% endmacro %}
+
+{% macro cat_mug(pct=0) %}
+{% set safe_pct = [0, [100, pct|int]|min]|max %}
+{% set fill_y = 112 - (safe_pct * 0.64) %}
+<svg viewBox="0 0 136 128" fill="none" class="w-100 h-auto" aria-hidden="true">
+  <defs>
+    <clipPath id="nyanMugClip">
+      <path d="M18 36H98V86C98 106 82 118 58 118C34 118 18 106 18 86V36Z"/>
+    </clipPath>
+  </defs>
+  <!-- Mug Handle -->
+  <path d="M96 50H107C117 50 123 58 123 68C123 79 116 88 105 88H94" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/>
+  <!-- Cat Ears on Rim -->
+  <path d="M19 42L21 15C21 10 27 8 31 12L48 33Z" fill="#fffaf0"/>
+  <path d="M97 42L95 15C95 10 89 8 85 12L68 33Z" fill="#fffaf0"/>
+  <path d="M25 36L26 20L40 33Z" fill="#f09ab0" opacity="0.85"/>
+  <path d="M91 36L90 20L76 33Z" fill="#f09ab0" opacity="0.85"/>
+  <!-- Mug Body -->
+  <path d="M18 36H98V86C98 106 82 118 58 118C34 118 18 106 18 86V36Z" fill="#fffaf0"/>
+  <!-- Animated Liquid Level inside Mug -->
+  <g clip-path="url(#nyanMugClip)">
+    <g class="nyan-mug-liquid-wave">
+      <path d="M0 {{ fill_y }} Q 24 {{ fill_y - 6 }}, 48 {{ fill_y }} T 96 {{ fill_y }} T 144 {{ fill_y }} V 130 H 0 Z" fill="#9fd9f3" opacity="0.88"/>
+      <path d="M0 {{ fill_y + 4 }} Q 26 {{ fill_y + 9 }}, 52 {{ fill_y + 4 }} T 104 {{ fill_y + 4 }} T 152 {{ fill_y + 4 }} V 130 H 0 Z" fill="#70c4eb" opacity="0.7"/>
+    </g>
+  </g>
+  <!-- Graduation Ticks -->
+  <line x1="23" y1="58" x2="31" y2="58" stroke="#c9c6d4" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="23" y1="74" x2="34" y2="74" stroke="#c9c6d4" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="23" y1="90" x2="30" y2="90" stroke="#c9c6d4" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Cute Pink Paw Print Emblem -->
+  <g fill="#f09ab0" opacity="0.9">
+    <ellipse cx="58" cy="66" rx="8.5" ry="6.5"/>
+    <circle cx="47.5" cy="56" r="3.4"/>
+    <circle cx="54.5" cy="51.5" r="3.5"/>
+    <circle cx="62" cy="51.5" r="3.5"/>
+    <circle cx="68.5" cy="56" r="3.4"/>
+  </g>
+  <!-- Percentage Label -->
+  <text x="58" y="102" text-anchor="middle" fill="#2b3318" font-family="Nunito, sans-serif" font-weight="900" font-size="22">{{ safe_pct }}%</text>
+</svg>
+{% endmacro %}
+
+{% macro cat_peeking(size=86) %}
+<svg width="{{ size }}" height="{{ (size * 0.65)|int }}" viewBox="0 0 110 72" fill="none" aria-hidden="true">
+  <path d="M22 38L20 12L44 26Z" fill="#8e8e8e"/>
+  <path d="M88 38L90 12L66 26Z" fill="#8e8e8e"/>
+  <path d="M12 72C12 40 28 22 55 22C82 22 98 40 98 72Z" fill="#8e8e8e"/>
+  <circle cx="42" cy="45" r="3" fill="#ffffff"/>
+  <circle cx="68" cy="45" r="3" fill="#ffffff"/>
+  <path d="M48 51C50 54.5 53.5 54.5 55 51.5C56.5 54.5 60 54.5 62 51" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="34" cy="52" rx="4.5" ry="2.6" fill="#f09ab0" opacity="0.7"/>
+  <ellipse cx="76" cy="52" rx="4.5" ry="2.6" fill="#f09ab0" opacity="0.7"/>
+  <!-- Cute tiny paws resting over edge -->
+  <ellipse cx="28" cy="68" rx="10" ry="6" fill="#a2a2a2"/>
+  <ellipse cx="82" cy="68" rx="10" ry="6" fill="#a2a2a2"/>
+</svg>
+{% endmacro %}
+
+{% macro cat_pocket_widget() %}
+<svg width="60" height="60" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+  <!-- Tiny grey cat head peeking out of pocket -->
+  <path d="M21 26L20 12L31 19Z" fill="#8e8e8e"/>
+  <path d="M47 26L48 12L37 19Z" fill="#8e8e8e"/>
+  <ellipse cx="34" cy="27" rx="15" ry="12" fill="#8e8e8e"/>
+  <circle cx="29" cy="25" r="1.7" fill="#ffffff"/>
+  <circle cx="39" cy="25" r="1.7" fill="#ffffff"/>
+  <path d="M31.5 27.8C32.4 29.2 33.6 29.2 34 28C34.4 29.2 35.6 29.2 36.5 27.8" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Warm Honey-Orange Stitched Pocket -->
+  <path d="M12 30H56V42C56 54.5 46.2 63 34 63C21.8 63 12 54.5 12 42V30Z" fill="#f4ad42" stroke="#3a3450" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Cute dashed pocket stitch -->
+  <line x1="17" y1="36" x2="51" y2="36" stroke="#fffaf0" stroke-width="2" stroke-dasharray="4 3.5" stroke-linecap="round"/>
+  <!-- Tiny paws gripping pocket rim -->
+  <ellipse cx="22" cy="30" rx="4.2" ry="3" fill="#9c9c9c"/>
+  <ellipse cx="46" cy="30" rx="4.2" ry="3" fill="#9c9c9c"/>
+</svg>
+{% endmacro %}
+
+{% macro cat_hoodie_hero() %}
+<svg viewBox="0 0 520 430" fill="none" class="w-100 h-auto" aria-hidden="true">
+  <!-- Giant Cozy Hoodie Cat (Pettable Interactive Hero Mascot!) -->
+  <!-- Orange Cat-Ear Hoodie Outer -->
+  <path d="M72 430C52 330 56 208 86 142C66 86 74 48 106 42C142 36 184 72 212 96C252 84 300 80 342 92C378 52 424 14 462 24C496 34 504 88 492 152C522 224 522 336 502 430Z" fill="#fd8f45" stroke="#7d331c" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Inner Hoodie Ear Triangles -->
+  <path d="M98 118C90 88 94 64 114 60C134 56 158 76 172 98Z" fill="#fbe9db" stroke="#7d331c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M454 128C464 92 462 60 442 54C420 48 394 74 378 100Z" fill="#fbe9db" stroke="#7d331c" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Fluffy Snow Cap on Hoodie Ears & Top -->
+  <path d="M88 54C106 34 140 36 164 56C152 66 130 62 114 68C100 74 88 68 88 54Z" fill="#ffffff" stroke="#7d331c" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M222 86C258 66 312 66 346 84C334 98 310 94 286 98C262 102 234 102 222 86Z" fill="#ffffff" stroke="#7d331c" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M404 42C434 16 468 18 486 42C474 58 450 50 434 56C418 62 406 54 404 42Z" fill="#ffffff" stroke="#7d331c" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hoodie Forehead Cute Cat Face Patch -->
+  <path d="M226 150L246 118L264 142Z" fill="#7d331c"/>
+  <path d="M350 144L330 112L312 138Z" fill="#7d331c"/>
+  <path d="M268 148C276 162 288 160 292 146C298 160 310 162 318 146" stroke="#7d331c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fluffy Cream Fur Rim -->
+  <path d="M104 430C88 338 98 228 158 192C212 160 342 152 402 184C466 218 482 328 468 430H104Z" fill="#fbe9db" stroke="#7d331c" stroke-width="5.5"/>
+  <!-- Round Grey Cat Inside Hoodie -->
+  <path d="M138 430C126 350 136 254 188 224C236 196 326 192 378 218C430 246 446 344 432 430Z" fill="#8e8e8e" stroke="#6d6d6d" stroke-width="4"/>
+  <!-- Normal Eyes (swapped to happy > < when petted!) -->
+  <g class="nyan-cat-eyes-normal">
+    <circle cx="230" cy="296" r="11" fill="#ffffff"/>
+    <circle cx="348" cy="284" r="11" fill="#ffffff"/>
+  </g>
+  <g class="nyan-cat-eyes-happy" style="display:none;">
+    <path d="M214 286L236 296L214 306" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M364 274L342 284L364 294" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Cute Pink Blush Cheeks -->
+  <ellipse cx="204" cy="332" rx="20" ry="11" fill="#f09ab0" opacity="0.72"/>
+  <ellipse cx="380" cy="318" rx="20" ry="11" fill="#f09ab0" opacity="0.72"/>
+  <!-- Cute White 'w' Mouth -->
+  <path d="M256 328C268 352 292 350 298 326C306 350 330 350 340 322" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Hugging Hoodie Paws -->
+  <path d="M90 388C128 378 164 396 164 426H78Z" fill="#fd8f45" stroke="#7d331c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M440 364C408 372 396 402 418 426H498V358Z" fill="#fd8f45" stroke="#7d331c" stroke-width="5" stroke-linejoin="round"/>
+</svg>
+{% endmacro %}
+
+{% macro cat_offer(variant='sprout') %}
+<svg viewBox="0 0 130 98" fill="none" class="w-100 h-auto" aria-hidden="true">
+  <!-- Ears -->
+  <path d="M28 54L26 24L52 38Z" fill="#8e8e8e"/>
+  <path d="M102 54L104 24L78 38Z" fill="#8e8e8e"/>
+  <!-- Plump Body -->
+  <path d="M16 98C16 58 34 36 65 36C96 36 114 58 114 98Z" fill="#8e8e8e"/>
+  <!-- Eyes & Mouth -->
+  <circle cx="50" cy="60" r="3.4" fill="#ffffff"/>
+  <circle cx="80" cy="60" r="3.4" fill="#ffffff"/>
+  <path d="M57 67C59.5 71 63 71 65 67.5C67 71 70.5 71 73 67" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="68" rx="5.5" ry="3" fill="#f09ab0" opacity="0.75"/>
+  <ellipse cx="90" cy="68" rx="5.5" ry="3" fill="#f09ab0" opacity="0.75"/>
+  {% if variant == 'sprout' %}
+  <!-- Cute green sprout on head -->
+  <path d="M65 36V18" stroke="#557c35" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M65 22C56 10 46 14 50 22C54 28 62 25 65 22Z" fill="#6aa84f"/>
+  <path d="M65 20C74 8 84 12 80 20C76 26 68 23 65 20Z" fill="#8bc34a"/>
+  {% elif variant == 'pencil' %}
+  <!-- Yellow pencil held on left -->
+  <g transform="rotate(-16 24 72)">
+    <rect x="14" y="42" width="12" height="44" rx="3" fill="#f7cb57" stroke="#3a3450" stroke-width="2"/>
+    <path d="M14 42L20 30L26 42Z" fill="#fbe9db" stroke="#3a3450" stroke-width="2"/>
+    <path d="M18 34L20 30L22 34Z" fill="#3a3450"/>
+  </g>
+  {% elif variant == 'grad' %}
+  <!-- Graduation Cap + Cute Glasses -->
+  <polygon points="65,10 98,22 65,34 32,22" fill="#3a3450"/>
+  <path d="M92 24V40" stroke="#f7cb57" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="92" cy="42" r="3" fill="#f7cb57"/>
+  <circle cx="50" cy="60" r="10" stroke="#3a3450" stroke-width="2.5"/>
+  <circle cx="80" cy="60" r="10" stroke="#3a3450" stroke-width="2.5"/>
+  <line x1="60" y1="60" x2="70" y2="60" stroke="#3a3450" stroke-width="2.5"/>
+  {% else %}
+  <!-- Waving Paw -->
+  <ellipse cx="22" cy="72" rx="11" ry="13" transform="rotate(-24 22 72)" fill="#9c9c9c"/>
+  <circle cx="22" cy="70" r="3.5" fill="#f09ab0"/>
+  {% endif %}
+</svg>
+{% endmacro %}
+
+{% macro sprout_icon(size=28) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M16 27V14" stroke="#557c35" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M16 16C9 9 3 13 6 19C9 23 14 20 16 16Z" fill="#689f38"/>
+  <path d="M16 14C23 7 29 11 26 17C23 21 18 18 16 14Z" fill="#8bc34a"/>
+</svg>
+{% endmacro %}
+
+{% macro paw_icon(size=22, color='#efa53a') %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" fill="{{ color }}" aria-hidden="true">
+  <ellipse cx="16" cy="21" rx="7" ry="5.5"/>
+  <circle cx="8" cy="13" r="3"/>
+  <circle cx="13.5" cy="9.5" r="3.2"/>
+  <circle cx="19" cy="9.5" r="3.2"/>
+  <circle cx="24" cy="13" r="3"/>
+</svg>
+{% endmacro %}
