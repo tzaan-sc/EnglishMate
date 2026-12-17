@@ -42,43 +42,42 @@ Truy cập website tại: **`http://127.0.0.1:5000`**
 web-english/
 ├── app/                        # Mã nguồn chính ứng dụng Flask
 │   ├── frontend/               # Giao diện người dùng (UI & Static Assets)
-│   │   ├── static/             # Assets: CSS, JavaScript, Web Fonts, Images
-│   │   └── templates/          # Giao diện Jinja2 HTML hiện đại
+│   │   ├── static/             # Assets: CSS, JavaScript, Sounds, Import Templates
+│   │   └── templates/          # Giao diện Jinja2 HTML & partials/
 │   ├── backend/                # Xử lý dữ liệu & logic nghiệp vụ (Blueprints)
 │   │   ├── admin/              # Quản trị hệ thống, quản lý đề thi & học viên
+│   │   ├── api/v1/             # REST API chuẩn hóa (Swagger/OpenAPI)
 │   │   ├── auth/               # Đăng nhập, đăng ký, OTP, OAuth Google/Facebook
 │   │   ├── exams/              # Thi TOEIC, IELTS, THPT, chấm điểm & review
 │   │   ├── learning/           # Học ngữ pháp, Flashcard SRS, mini-game từ vựng
-│   │   └── main/               # Trang chủ, dashboard tiến độ học tập
-│   ├── seeds/                  # Bộ dữ liệu khởi tạo database (Base & TOEIC)
-│   ├── utils/                  # Helper dùng chung (Email SMTP, Template generator)
+│   │   └── main/               # Trang chủ, dashboard tiến độ & hỗ trợ
+│   ├── seeds/                  # Bộ dữ liệu khởi tạo database (Base, TOEIC, IELTS, THPT)
+│   ├── utils/                  # Helper dùng chung (Email SMTP, Media, Template generator)
 │   ├── config.py               # Cấu hình môi trường & tự động fallback DB
 │   ├── extensions.py           # Khởi tạo SQLAlchemy, LoginManager, CSRF
 │   ├── seed.py                 # Forwarder CLI: python -m app.seed
 │   └── seed_toeic.py           # Forwarder CLI: python -m app.seed_toeic
 │
-├── docs/                       # Toàn bộ tài liệu dự án (được phân loại khoa học)
+├── docs/                       # Toàn bộ tài liệu dự án (phân loại gọn gàng)
 │   ├── architecture/           # Thiết kế CSDL (database_schema) & kiến trúc hệ thống
-│   ├── guides/                 # Hướng dẫn đồng bộ dữ liệu, cấu hình OAuth & SMTP
-│   ├── plans/                  # 25 file kế hoạch chi tiết từng màn hình (1.1 - 4.7)
+│   ├── guides/                 # Hướng dẫn deploy, đồng bộ dữ liệu, OAuth & SMTP
+│   ├── reports/                # Báo cáo tổng kết nâng cấp UX/UI
 │   ├── skills/                 # Đặc tả 4 kỹ năng: Listening, Reading, Speaking, Writing
-│   └── specs/                  # Đặc tả chi tiết toàn bộ tính năng & nút bấm hệ thống
+│   └── specs/                  # Đặc tả chi tiết toàn bộ tính năng hệ thống
 │
-├── scripts/                    # Các công cụ CLI hỗ trợ dữ liệu & kiểm thử
-│   ├── setup_exams.py          # Script khởi tạo bảng đề thi
-│   ├── patch_db.py             # Script đồng bộ & bổ sung cột CSDL
-│   ├── seed_comprehensive_vocab.py # Tool bóc tách & nạp từ vựng quy mô lớn
-│   ├── document_parser.py      # Bộ phân tích văn bản tự động
-│   └── test_import.py          # Script test import đề thi từ JSON
+├── scripts/                    # Các công cụ CLI phân nhóm theo chức năng
+│   ├── db/                     # patch_db.py, setup_exams.py
+│   ├── data/                   # extract_data.py, document_parser.py, fetch_vocab.py, seed...
+│   └── validate/               # validate_vocab.py, validate_questions.py
 │
-├── csv_templates/              # Mẫu file Excel / CSV nhập liệu & dữ liệu mẫu
-│   ├── data/                   # File dữ liệu chuẩn bị import (TOEIC, Vocab, JSON)
-│   └── templates/              # File mẫu trắng để giáo viên / admin điền
-│
-├── tests/                      # Bộ kiểm thử tự động toàn diện (185+ test cases)
-├── instance/                   # File SQLite local & media file tải lên
-├── .env.example                # Mẫu khai báo biến môi trường chuẩn
+├── deployment/                 # Cấu hình production (Nginx Load Balancer)
+├── migrations/                 # Flask-Migrate / Alembic database migrations
+├── csv_templates/              # Mẫu file CSV/JSON nhập liệu & dữ liệu mẫu
+├── tests/                      # Bộ kiểm thử tự động toàn diện (434+ test cases)
+├── instance/                   # File SQLite local, logs & backups (ignored in git)
+├── gunicorn.conf.py            # Cấu hình Gunicorn đa tiến trình chuẩn production
 ├── requirements.txt            # Danh sách thư viện Python phụ thuộc
+├── requirements-e2e.txt        # Thư viện kiểm thử E2E (Playwright)
 └── run.py                      # File khởi động ứng dụng Flask
 ```
 
@@ -100,18 +99,19 @@ web-english/
 ```powershell
 python -m pytest -q
 ```
-*(Toàn bộ **185+ test cases** đều pass và đảm bảo chất lượng hệ thống).*
+*(Toàn bộ **434+ test cases** đều pass và đảm bảo chất lượng hệ thống).*
 
 ---
 
 ## 📚 Tra Cứu Tài Liệu Nhanh
 
-- 📑 [Kế hoạch phát triển 4 giai đoạn](docs/plans/)
+- 🚀 [Hướng dẫn Triển khai (Deploy)](docs/guides/deploy.md)
 - 🧭 [Hướng dẫn Đồng bộ Dữ liệu PostgreSQL & SQLite](docs/guides/HD_Sync_Data.md)
 - 🔑 [Hướng dẫn Cấu hình Google OAuth](docs/guides/HUONG_DAN_TAO_GOOGLE_OAUTH.md)
 - 📧 [Hướng dẫn Cấu hình Gmail SMTP](docs/guides/HUONG_DAN_CAU_HINH_GMAIL_SMTP.md)
 - 🗄️ [Đặc tả Lược đồ CSDL (Database Schema)](docs/architecture/database_schema.md)
 - 📋 [Tổng hợp Đặc tả Tính năng Hệ thống](docs/specs/SYSTEM_FEATURES.md)
-- ✅ [Danh sách 100% Chức năng Đã hoàn thành](DANH_SACH_CHUC_NANG_DA_LAM.txt)
+- ✅ [Danh sách 100% Chức năng Đã hoàn thành](docs/specs/DANH_SACH_CHUC_NANG_DA_LAM.txt)
+- 📊 [Báo cáo Tổng kết Nâng cấp UX/UI](docs/reports/ux_ui_upgrade_report.md)
 - 📁 [File CSV / Excel Mẫu để Import](csv_templates/)
 

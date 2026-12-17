@@ -6,6 +6,7 @@ __pycache__/
 .env
 instance/*.db
 instance/backups/
+instance/logs/
 app/frontend/static/uploads/avatars/avatar_*
 htmlcov/
 .coverage

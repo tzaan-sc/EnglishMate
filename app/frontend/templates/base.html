@@ -465,14 +465,14 @@
     </div>
   </div>
 
-  {% include "_session_warning_modal.html" %}
+  {% include "partials/_session_warning_modal.html" %}
   {% include "partials/_command_palette.html" %}
   {% include "partials/_shortcuts_modal.html" %}
   {% include "partials/_user_support_modal.html" %}
   {% include "partials/_theme_modal.html" %}
   {% if current_user.is_authenticated and not current_user.is_admin %}
-  {% include "_streak_modal.html" %}
-  {% include "_goal_reminder_modal.html" %}
+  {% include "partials/_streak_modal.html" %}
+  {% include "partials/_goal_reminder_modal.html" %}
   {% include "_badge_share_modal.html" %}
   {% endif %}
   <script src="https://unpkg.com/lucide@latest"></script>

@@ -27,4 +27,4 @@ You are developing on the EnglishMate codebase. You must strictly adhere to the 
 - Preserve backward compatibility on all public routes and helper functions.
 
 ## 5. Feature Tracking
-- Keep `HD_feature_unfinish.txt` and `docs/specs/DANH_SACH_CHUC_NANG_CHUA_LAM.txt` updated when features are implemented.
+- Keep `docs/specs/DANH_SACH_CHUC_NANG_CHUA_LAM.txt` updated when features are implemented.
